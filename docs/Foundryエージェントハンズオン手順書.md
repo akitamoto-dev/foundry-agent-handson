@@ -476,6 +476,10 @@ flowchart LR
 
 ## 0.2 ハンズオン
 
+- リソース グループを作成する
+- リポジトリをクローンする
+- Python の仮想環境を作成する
+
 ### リソース グループを作成する
 
 作成する Azure のリソースを、1 つのリソース グループにまとめる。作成済みのリソース グループを利用する場合は、この手順を省略する。
@@ -887,6 +891,11 @@ Foundry リソースの作成と、モデルのデプロイは、1 回のみ実�
 
 ## 1.3 ハンズオン
 
+- Foundry リソースとプロジェクトを作成する
+- モデルをデプロイする
+- Foundry User を割り当てる
+- (テスト) モデルの応答を確認する
+
 ### Foundry リソースとプロジェクトを作成する
 
 1. ブラウザーで [Foundry ポータル](https://ai.azure.com) を開き、利用するテナントのアカウントでサインインする。別のテナントが表示される場合は、URL の末尾に `?tid=テナント ID` を付けて開く
@@ -905,7 +914,7 @@ Foundry リソースの作成と、モデルのデプロイは、1 回のみ実�
 ![01-01](images/ch1-01-create-project-marked.png)
 *Foundry ポータルの［プロジェクトの作成］の画面。名前、リージョン、リソース グループを入力した状態*
 
-確認：左上に `proj-fdyagenthandson` が表示される。
+確認：左上に、プロジェクト `proj-fdyagenthandson` が表示される。
 
 ［推奨されるリソースを設定］をオンにすると、トレースの保存先となる Application Insights と Log Analytics ワークスペースも作成され、このプロジェクトに関連付けられる。
 
@@ -926,7 +935,7 @@ Foundry リソースの作成と、モデルのデプロイは、1 回のみ実�
 3. 右上の［デプロイ］>［カスタム設定］を選択する
 
 ![01-04](images/ch1-04-model-deploy-menu-marked.png)
-*gpt-6.1-terra の詳細の画面。デプロイのメニューを開いた状態*
+*モデル gpt-6.1-terra の詳細の画面。デプロイのメニューを開いた状態*
 
 4. 次の値を入力し、［デプロイ］を選択する
 
@@ -937,9 +946,9 @@ Foundry リソースの作成と、モデルのデプロイは、1 回のみ実�
 | 1 分あたりのトークン数レート制限 | 既定値 | モデルのデプロイを利用する、すべてのエージェントで共有する上限である |
 
 ![01-05](images/ch1-05-model-deploy-settings-marked.png)
-*gpt-6.1-terra のデプロイの画面。デプロイ名、種類、レート制限を設定した状態*
+*モデル gpt-6.1-terra のデプロイの画面。デプロイ名、種類、レート制限を設定した状態*
 
-デプロイが完了すると、`gpt-6.1-terra` のプレイグラウンドが表示される。
+デプロイが完了すると、モデル `gpt-6.1-terra` のプレイグラウンドが表示される。
 
 5. 左のメニューで［モデル］を選択し、同じ手順で、次の 2 つのモデルをデプロイする。設定は、すべて既定値とする
 
@@ -977,7 +986,7 @@ Foundry リソースの作成と、モデルのデプロイは、1 回のみ実�
 2. ［ツール］の［Web 検索］の［⋮］>［削除］を選択する。Web 検索は既定で有効になっているため、モデルだけの応答を確認する目的で無効にする
 
 ![01-13](images/ch1-13-playground-remove-web-marked.png)
-*gpt-6.1-terra のプレイグラウンドの画面。Web 検索のメニューを開いた状態*
+*モデル gpt-6.1-terra のプレイグラウンドの画面。Web 検索のメニューを開いた状態*
 
 3. 右のチャットの入力欄に、次の質問を入力して送信する
 
@@ -986,7 +995,7 @@ AI エージェントとは何ですか。1 文で説明してください。
 ```
 
 ![01-14](images/ch1-14-playground-answer-marked.png)
-*gpt-6.1-terra のプレイグラウンドの画面。質問への回答が表示された状態*
+*モデル gpt-6.1-terra のプレイグラウンドの画面。質問への回答が表示された状態*
 
 確認：1 文の回答が表示される。回答の下に、モデルの名前、所要時間、トークン数（例：86t）が表示される。
 
@@ -1082,7 +1091,6 @@ flowchart LR
 ```
 
 - [2.1 基礎知識](#21-基礎知識)
-  - [エージェントとは](#エージェントとは)
   - [Prompt Agent と Hosted Agent](#prompt-agent-と-hosted-agent)
 - [2.2 設計](#22-設計)
   - [指示プロンプト](#指示プロンプト)
@@ -1090,18 +1098,11 @@ flowchart LR
 - [2.3 ハンズオン](#23-ハンズオン)
   - [エージェントを作成する](#エージェントを作成する)
   - [(テスト) エージェントの応答を確認する](#テスト-エージェントの応答を確認する)
-  - [サインインして .env を設定する](#サインインして-env-を設定する)
+  - [Azure CLI でサインインする](#azure-cli-でサインインする)
+  - [.env を作成する](#env-を作成する)
   - [(テスト) Python SDK でエージェントを呼び出す](#テスト-python-sdk-でエージェントを呼び出す)
 
 ## 2.1 基礎知識
-
-### エージェントとは
-
-**エージェントは、モデル、指示プロンプト、ツールの 3 つの要素で構成する**。
-
-- **モデル**：質問を理解し、ツールの利用を判断して、回答を作成する
-- **指示プロンプト**：エージェントの役割、回答の規則、対象外とする範囲を、文章で定義する
-- **ツール**：情報の検索や、処理の実行を担う
 
 ### Prompt Agent と Hosted Agent
 
@@ -1201,6 +1202,12 @@ print(response.output_text)
 
 ## 2.3 ハンズオン
 
+- エージェントを作成する
+- (テスト) エージェントの応答を確認する
+- Azure CLI でサインインする
+- .env を作成する
+- (テスト) Python SDK でエージェントを呼び出す
+
 ### エージェントを作成する
 
 1. 左のメニューで［エージェント］を選択し、［新しいエージェント］>［エージェントの構築］を選択する。モデルのプレイグラウンドの変更の保存を確認する画面が表示された場合は、［保存せずに終了］を選択する
@@ -1216,12 +1223,12 @@ print(response.output_text)
 3. ［モデル］で `gpt-6.1-terra` を選択し、［手順］に、設計の節の指示プロンプトの全文を入力する
 
 ![02-03](images/ch2-03-agent-settings-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。モデルと指示プロンプトを設定した状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。モデルと指示プロンプトを設定した状態*
 
 4. ［ツール］の［Web 検索］の［⋮］>［削除］を選択する。社内の規則に関する質問に、Web の情報で回答することを防止するためである
 
 ![02-04](images/ch2-04-remove-web-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。Web 検索のメニューを開いた状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。Web 検索のメニューを開いた状態*
 
 5. 右上の［保存］を選択する
 
@@ -1240,7 +1247,7 @@ PC の TPM とは何ですか。1 文で説明してください。
 ```
 
 ![02-05](images/ch2-05-agent-answer-marked.png)
-*helpdesk-prompt のチャットの画面。2 つ目の質問に、回答が不可であることを示した状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。2 つ目の質問に、回答が不可であることを示した状態*
 
 確認：次の結果になる。
 
@@ -1251,7 +1258,7 @@ PC の TPM とは何ですか。1 文で説明してください。
 
 モデルの回答の文言は、実行のたびに異なる。以降の確認では、文言の一致ではなく、内容（数値、判定、出典）を確認する。
 
-### サインインして .env を設定する
+### Azure CLI でサインインする
 
 1. VS Code のターミナルで、利用するテナントを指定して、Azure CLI でサインインする。サブスクリプションの一覧が表示された場合は、利用するサブスクリプションの番号を入力する
 
@@ -1271,13 +1278,15 @@ az login --tenant <テナント ID> --use-device-code
 az account show --query "{user:user.name, subscription:name}"
 ```
 
-3. 設定の見本を複製し、`.env` を作成する
+### .env を作成する
+
+1. 設定の見本を複製し、`.env` を作成する
 
 ```bash
 cp .env.example .env
 ```
 
-4. `.env` を VS Code で開く。Foundry ポータルの［ホーム］で、プロジェクトの［プロジェクト エンドポイント］をコピーし、`FOUNDRY_PROJECT_ENDPOINT` の値を、コピーした値に書き換えて保存する
+2. `.env` を VS Code で開く。Foundry ポータルの［ホーム］で、プロジェクトの［プロジェクト エンドポイント］をコピーし、`FOUNDRY_PROJECT_ENDPOINT` の値を、コピーした値に書き換えて保存する
 
 ![02-06](images/ch2-06-project-endpoint-marked.png)
 *Foundry ポータルの［ホーム］の画面。プロジェクトのエンドポイントが表示された状態*
@@ -1327,7 +1336,7 @@ TPM（Trusted Platform Module）は、暗号鍵などを安全に保管し、PC 
 
 # 3. ツールの追加
 
-`helpdesk-prompt` に、Code Interpreter と Microsoft Learn MCP Server を追加する。PC の台帳（CSV）の集計と、MS Learn（Microsoft の製品の技術文書のサイト）の検索を実行する。この時点では、ツールをエージェントに直接追加する。
+Prompt Agent `helpdesk-prompt` に、Code Interpreter と Microsoft Learn MCP Server を追加する。PC の台帳（CSV）の集計と、MS Learn（Microsoft の製品の技術文書のサイト）の検索を実行する。この時点では、ツールをエージェントに直接追加する。
 
 ```mermaid
 %%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
@@ -1492,13 +1501,13 @@ flowchart LR
 
 ### ツールの承認
 
-MCP サーバーのツールには、呼び出しの前に、利用者の承認を求める設定が可能である。データの書き込みやリソースの変更を伴うツールは、承認を必須とする。参照のみのツールは、自動承認とする。承認を求める設定のツールを、SDK から呼び出した場合は、回答の代わりに、承認のリクエスト（`mcp_approval_request`）が返却される。
+**MCP サーバーのツールには、呼び出しの前に、利用者の承認を求める設定（Human-in-the-loop）が可能である**。データの書き込みやリソースの変更を伴うツールは、承認を必須とする。参照のみのツールは、自動承認とする。承認を求める設定のツールを、SDK から呼び出した場合は、回答の代わりに、承認のリクエスト（`mcp_approval_request`）が返却される。
 
 ## 3.2 設計
 
 ### 追加するツール
 
-**`helpdesk-prompt` に、組み込みツールの Code Interpreter と、公開の MCP サーバーである Microsoft Learn MCP Server を追加する**。
+**Prompt Agent `helpdesk-prompt` に、組み込みツールの Code Interpreter と、公開の MCP サーバーである Microsoft Learn MCP Server を追加する**。
 
 ```mermaid
 %%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 84, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
@@ -1538,17 +1547,22 @@ flowchart LR
 
 ## 3.3 ハンズオン
 
+- Code Interpreter を追加する
+- Microsoft Learn MCP Server を追加する
+- (テスト) Code Interpreter を呼び出す
+- (テスト) Microsoft Learn MCP Server を呼び出す
+
 ### Code Interpreter を追加する
 
-1. `helpdesk-prompt` のプレイグラウンドで、［ツール］の［追加］を選択し、［コード インタープリター］をオンにする
+1. Prompt Agent `helpdesk-prompt` のプレイグラウンドで、［ツール］の［追加］を選択し、［コード インタープリター］をオンにする
 
 ![03-01](images/ch3-01-add-tool-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。ツールの追加のメニューを開いた状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。ツールの追加のメニューを開いた状態*
 
 2. ［コード インタープリター］の［⋮］>［編集］を選択する
 
 ![03-02](images/ch3-02-edit-code-interpreter-marked.png)
-*helpdesk-prompt の［ツール］の欄。コード インタープリターのメニューを開いた状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。コード インタープリターのメニューを開いた状態*
 
 3. ［ファイルの参照］を選択し、教材の `src/03-tools/pc-inventory.csv` を選択する。［状態］が［成功］になった後、［アタッチ］を選択する。［失敗］と表示された場合は、［キャンセル］を選択し、時間をおいて再度アップロードする
 
@@ -1588,7 +1602,7 @@ pc-inventory.csv を集計し、2026 年 12 月 1 日の時点で、購入から
 ```
 
 ![03-04](images/ch3-04-csv-answer-marked.png)
-*helpdesk-prompt のチャットの画面。部署ごとの集計の表と、グラフのファイルが表示された状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。部署ごとの集計の表と、グラフのファイルが表示された状態*
 
 2. 回答の下に表示された画像のファイル名（例：`pc_purchase_year.png`）を選択し、グラフを表示する
 
@@ -1614,10 +1628,10 @@ Windows 11 の最小要件のうち、メモリ、ストレージ、TPM の条�
 2. 承認の確認が表示される。呼び出すツールの名前と引数を確認し、［承認］>［すべての Microsoft Learn MCP server ツールを常に承認する］を選択する。実行中の会話で再度確認が表示された場合は、［1 回承認する］を選択する
 
 ![03-08](images/ch3-08-approve-marked.png)
-*helpdesk-prompt のチャットの画面。ツールの呼び出しの承認のメニューを開いた状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。ツールの呼び出しの承認のメニューを開いた状態*
 
 ![03-09](images/ch3-09-mcp-answer-marked.png)
-*helpdesk-prompt のチャットの画面。MS Learn にもとづく回答が表示された状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。MS Learn にもとづく回答が表示された状態*
 
 確認：メモリは 4 GB 以上、ストレージは 64 GB 以上、TPM はバージョン 2.0 であることと、参照したページへのリンクが表示される。常に承認する設定は、エージェントの新しいバージョンとして保存される。以降は、チャットと Python SDK のどちらから呼び出した場合も、承認の確認なしで、ツールが実行される。
 
@@ -1771,7 +1785,7 @@ flowchart LR
 
 ### 確認する対象と内容
 
-**`helpdesk-prompt` が `pc-inventory.csv` を集計した際のトレースを確認する**。ツールの選択、Python のコードの実行、回答の作成の流れが、1 つのトレースに記録されているためである。
+**Prompt Agent `helpdesk-prompt` が `pc-inventory.csv` を集計した際のトレースを確認する**。ツールの選択、Python のコードの実行、回答の作成の流れが、1 つのトレースに記録されているためである。
 
 | 確認する内容 | 確認する場所 |
 |---|---|
@@ -1781,13 +1795,17 @@ flowchart LR
 
 ## 4.3 ハンズオン
 
+- (テスト) エージェントのトレースを確認する
+  - エージェントに渡された指示プロンプトと質問を確認する
+  - Code Interpreter で実行された Python のコードと結果を確認する
+
 ### (テスト) エージェントのトレースを確認する
 
-1. `helpdesk-prompt` の画面で、［トレース］のタブを選択する
+1. Prompt Agent `helpdesk-prompt` の画面で、［トレース］のタブを選択する
 2. 台帳の集計の質問を送信した時刻の行の［トレース ID］を選択する
 
 ![04-01](images/ch4-01-trace-list-marked.png)
-*helpdesk-prompt の［トレース］の画面。実行ごとの状態、期間、トークン数が表示された状態*
+*Prompt Agent helpdesk-prompt の［トレース］の画面。実行ごとの状態、期間、トークン数が表示された状態*
 
 一覧には、実行ごとの所要時間（期間）、入力のトークン数（受信）、出力のトークン数（送信）、推定の費用が表示される。チャットの回答の下の［トレース］を選択しても、その回答のトレースを開くことが可能である。
 
@@ -1805,7 +1823,7 @@ flowchart LR
 
 # 5. ナレッジの追加（Foundry IQ）
 
-架空の会社の PC 購入ガイドライン（PDF）と MS Learn を Foundry IQ に登録し、`helpdesk-prompt` から検索する。社内の情報がないため回答が不可であった質問に、出典つきで回答することを確認する。
+架空の会社の PC 購入ガイドライン（PDF）と MS Learn を Foundry IQ に登録し、Prompt Agent `helpdesk-prompt` から検索する。社内の情報がないため回答が不可であった質問に、出典つきで回答することを確認する。
 
 ```mermaid
 %%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
@@ -2143,12 +2161,22 @@ flowchart LR
 
 ## 5.3 ハンズオン
 
+- Foundry IQ のリソースを作成する
+- マネージド ID を有効にする
+- 検索インデックス データ閲覧者を割り当てる
+- ナレッジ ベースを作成する
+  - Foundry ポータルのプロジェクトを、Foundry IQ のリソースに接続する
+  - ナレッジ ソースに、PC 購入ガイドライン（PDF）を追加する
+  - ナレッジ ソースに、MS Learn（MCP サーバー）を追加する
+- エージェントに追加する
+- (テスト) ナレッジ ベースを検索する
+
 ### Foundry IQ のリソースを作成する
 
 1. Azure ポータルの上部の検索ボックスに「Foundry IQ」と入力し、［Foundry IQ (Azure AI Search)］を選択して、［作成］を選択する
 
 ![05-01](images/ch5-01-search-foundry-iq-marked.png)
-*Azure ポータルの検索ボックス。Foundry IQ で検索した結果*
+*Azure ポータルの［ホーム］の画面。検索ボックスで、Foundry IQ を検索した状態*
 
 2. 次の値を入力する
 
@@ -2170,17 +2198,17 @@ flowchart LR
 ![05-03](images/ch5-02-create-foundry-iq-marked.png)
 *［検索サービスを作成する］の画面。名前、場所、価格レベルを設定した状態*
 
-確認：`srch-fdyagenthandson` の［概要］の画面が表示される。
+確認：Foundry IQ `srch-fdyagenthandson` の［概要］の画面が表示される。
 
 ### マネージド ID を有効にする
 
 Foundry IQ が、Foundry リソースのモデルを呼び出すための ID を作成する。
 
-1. `srch-fdyagenthandson` の左のメニューで、［セキュリティとネットワーク］>［ID］を選択する
+1. Foundry IQ `srch-fdyagenthandson` の左のメニューで、［セキュリティとネットワーク］>［ID］を選択する
 2. ［システム割り当て］の［状態］を［オン］に変更し、［保存］>［はい］を選択する
 
 ![05-04](images/ch5-08-managed-identity-marked.png)
-*srch-fdyagenthandson の［ID］の画面。システム割り当てマネージド ID をオンにし、保存する前の状態*
+*Foundry IQ srch-fdyagenthandson の［ID］の画面。システム割り当てマネージド ID をオンにし、保存する前の状態*
 
 確認：保存の完了後、［状態］が［オン］のまま表示される。
 
@@ -2188,7 +2216,7 @@ Foundry IQ が、Foundry リソースのモデルを呼び出すための ID を
 
 プロジェクトのマネージド ID に、Foundry IQ の「検索インデックス データ閲覧者」を割り当てる。
 
-1. `srch-fdyagenthandson` の［アクセス制御 (IAM)］で、［追加］>［ロールの割り当ての追加］を選択する
+1. Foundry IQ `srch-fdyagenthandson` の［アクセス制御 (IAM)］で、［追加］>［ロールの割り当ての追加］を選択する
 2. 「検索インデックス」で検索し、［検索インデックス データ閲覧者］を選択して、［次へ］を選択する
 
 ![05-05](images/ch5-04-search-role-marked.png)
@@ -2269,21 +2297,21 @@ Foundry IQ が、Foundry リソースのモデルを呼び出すための ID を
 ![05-14](images/ch5-14-save-knowledge-base-marked.png)
 *［新しいナレッジ ベースの作成］の画面。2 つのナレッジ ソースを追加した状態*
 
-確認：`kb-helpdesk` の画面が表示される。
+確認：ナレッジ ベース `kb-helpdesk` の画面が表示される。
 
 ### エージェントに追加する
 
-1. `kb-helpdesk` の画面の右上の［エージェントで使用する］>［helpdesk-prompt］を選択する
+1. ナレッジ ベース `kb-helpdesk` の画面の右上の［エージェントで使用する］>［helpdesk-prompt］を選択する
 
 ![05-15](images/ch5-15-use-in-agent-marked.png)
-*kb-helpdesk の画面。エージェントで使用するのメニューを開いた状態*
+*ナレッジ ベース kb-helpdesk の画面。エージェントで使用するのメニューを開いた状態*
 
-`helpdesk-prompt` のプレイグラウンドが開き、［ナレッジ］に `kb-helpdesk` が表示される。エージェントの新しいバージョンと、ナレッジ ベースの接続(Connection) が自動的に作成される。
+Prompt Agent `helpdesk-prompt` のプレイグラウンドが開き、［ナレッジ］に、ナレッジ ベース `kb-helpdesk` が表示される。エージェントの新しいバージョンと、ナレッジ ベースの接続(Connection) が自動的に作成される。
 
 2. ［ツール］の［MicrosoftLearnMCPserver］の［⋮］>［削除］を選択し、右上の［保存］を選択する。MS Learn の検索は、ナレッジ ベースを経由して実行するため、直接追加したツールは不要である
 
 ![05-16](images/ch5-16-remove-mcp-tool-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。MicrosoftLearnMCPserver のメニューを開いた状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。MicrosoftLearnMCPserver のメニューを開いた状態*
 
 確認：［ツール］に［コード インタープリター］、［ナレッジ］に［kb-helpdesk］が表示される。
 
@@ -2296,7 +2324,7 @@ Foundry IQ が、Foundry リソースのモデルを呼び出すための ID を
 ```
 
 ![05-17](images/ch5-17-agent-answer-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。社内の規則と MS Learn にもとづく回答と、出典が表示された状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。社内の規則と MS Learn にもとづく回答と、出典が表示された状態*
 
 確認：回答の内容が、次の表と一致する。
 
@@ -2315,7 +2343,7 @@ Foundry IQ が、Foundry リソースのモデルを呼び出すための ID を
 
 # 6. Toolbox の作成
 
-Code Interpreter とナレッジ ベースを、1 つの Toolbox にまとめる。`helpdesk-prompt` のツールを Toolbox のみに変更し、同じ質問に回答することを確認する。
+Code Interpreter とナレッジ ベースを、1 つの Toolbox にまとめる。Prompt Agent `helpdesk-prompt` のツールを Toolbox のみに変更し、同じ質問に回答することを確認する。
 
 ```mermaid
 %%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
@@ -2485,7 +2513,7 @@ flowchart LR
 
 ### Toolbox の構成
 
-**`helpdesk-prompt` に個別に追加したツールとナレッジ ベースを、Toolbox `helpdesk-tools` に移し、エージェントのツールを Toolbox のみに変更する**。この Toolbox は、コードで実装するエージェントからも利用する。
+**Prompt Agent `helpdesk-prompt` に個別に追加したツールとナレッジ ベースを、Toolbox `helpdesk-tools` に移し、エージェントのツールを Toolbox のみに変更する**。この Toolbox は、コードで実装するエージェントからも利用する。
 
 ```mermaid
 %%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
@@ -2526,6 +2554,13 @@ flowchart LR
 | 承認 | 自動承認（既定） | 参照のみのツールである |
 
 ## 6.3 ハンズオン
+
+- Toolbox を作成する
+  - 既定のツールのうち、Web 検索と Foundry MCP Server を削除する
+  - Code Interpreter に、PC の台帳（CSV）を添付する
+  - ナレッジ ベースを追加する
+- エージェントのツールを Toolbox に変更する
+- (テスト) Toolbox のツールを呼び出す
 
 ### Toolbox を作成する
 
@@ -2572,27 +2607,27 @@ Python で集計とグラフの作成を実行する。pc-inventory.csv（PC の
 ![06-06](images/ch6-06-toolbox-tools-marked.png)
 *［ツールボックスの作成］の画面。2 件のツールを追加した状態*
 
-確認：`helpdesk-tools` の画面に、バージョン（v1）、エンドポイント、コードの例が表示される。
+確認：Toolbox `helpdesk-tools` の画面に、バージョン（v1）、エンドポイント、コードの例が表示される。
 
 ![06-07](images/ch6-07-toolbox-created-marked.png)
-*helpdesk-tools の画面。エンドポイントと、Microsoft Agent Framework から利用するコードの例が表示された状態*
+*Toolbox helpdesk-tools の画面。エンドポイントと、Microsoft Agent Framework から利用するコードの例が表示された状態*
 
 ### エージェントのツールを Toolbox に変更する
 
-1. 左のメニューの［エージェント］で `helpdesk-prompt` を開き、［ツール］の［追加］>［ツールボックスを参照する］を選択する
+1. 左のメニューの［エージェント］で Prompt Agent `helpdesk-prompt` を開き、［ツール］の［追加］>［ツールボックスを参照する］を選択する
 
 ![06-08](images/ch6-08-browse-toolbox-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。ツールの追加のメニューを開いた状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。ツールの追加のメニューを開いた状態*
 
-2. ［helpdesk-tools］を選択し、［アタッチ］を選択する
+2. Toolbox の［helpdesk-tools］を選択し、［アタッチ］を選択する
 
 ![06-09](images/ch6-09-select-toolbox-marked.png)
-*［ツールボックスの選択］の画面。helpdesk-tools を選択した状態*
+*［ツールボックスの選択］の画面。Toolbox helpdesk-tools を選択した状態*
 
-3. 個別に追加したツールとナレッジ ベースが外れ、［ツール］に `helpdesk-tools` だけが表示されていることを確認し、［保存］を選択する
+3. 個別に追加したツールとナレッジ ベースが外れ、［ツール］に Toolbox `helpdesk-tools` だけが表示されていることを確認し、［保存］を選択する
 
 ![06-10](images/ch6-10-toolbox-attached-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。Toolbox をアタッチし、保存する前の状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。Toolbox をアタッチし、保存する前の状態*
 
 > [!NOTE]
 > **解説：ポータルでアタッチした Toolbox のバージョン**
@@ -2616,9 +2651,9 @@ pc-inventory.csv を集計し、2026 年 12 月 1 日の時点で、購入から
 ```
 
 ![06-11](images/ch6-11-toolbox-answer-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。Toolbox のナレッジ ベースと Code Interpreter を利用した回答が表示された状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。Toolbox のナレッジ ベースと Code Interpreter を利用した回答が表示された状態*
 
-確認：次の内容の回答が、承認の確認なしに表示される。回答の下には、利用したツールとして `helpdesk-tools` が表示される。
+確認：次の内容の回答が、承認の確認なしに表示される。回答の下には、利用したツールとして Toolbox `helpdesk-tools` が表示される。
 
 | 質問 | Toolbox の中で利用されるツール | 回答 |
 |---|---|---|
@@ -3149,7 +3184,7 @@ print(version.version, version.status)
 
 ### 全体の構成
 
-**`helpdesk-prompt` と同じ指示プロンプトと Toolbox に、自作の関数を 1 つ追加したエージェントを、Microsoft Agent Framework のコードで実装し、Hosted Agent としてデプロイする**。
+**Prompt Agent `helpdesk-prompt` と同じ指示プロンプトと Toolbox に、自作の関数を 1 つ追加したエージェントを、Microsoft Agent Framework のコードで実装し、Hosted Agent としてデプロイする**。
 
 ```mermaid
 %%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
@@ -3185,8 +3220,8 @@ flowchart LR
 
 | 要素 | 設定 | 理由 |
 |---|---|---|
-| チャット クライアント | `FoundryChatClient`。モデルのデプロイは `gpt-6.1-terra` | `helpdesk-prompt` と同じ、プロジェクトのモデルのデプロイを利用する |
-| 指示プロンプト | `helpdesk-prompt` の指示プロンプトに、自作の関数の利用の規則を 1 行追加 | 回答の規則を、2 つのエージェントで共通にする |
+| チャット クライアント | `FoundryChatClient`。モデルのデプロイは `gpt-6.1-terra` | Prompt Agent `helpdesk-prompt` と同じ、プロジェクトのモデルのデプロイを利用する |
+| 指示プロンプト | Prompt Agent `helpdesk-prompt` の指示プロンプトに、自作の関数の利用の規則を 1 行追加 | 回答の規則を、2 つのエージェントで共通にする |
 | 自作の関数 | `check_replacement`：購入日から、買い替えの対象（4 年以上が経過）かどうかを判定する | 日付の計算は条件が明確であり、モデルの判断よりも、コードの方が確実に判定可能である |
 | Toolbox | `helpdesk-tools`（既定のバージョン） | ツールの追加と変更を、コードの変更なしで反映する |
 
@@ -3363,6 +3398,11 @@ version = project.agents.create_version_from_code(
 
 ## 7.3 ハンズオン
 
+- .env を設定する
+- (テスト) localhost で Hosted Agent を実行する
+- Foundry に Hosted Agent をデプロイする
+- (テスト) Foundry の Hosted Agent を呼び出す
+
 ### .env を設定する
 
 `.env` を VS Code で開き、次の 3 つの値を、自身の環境の名前に書き換えて保存する。`agent/main.py` と `deploy.py` は、この値を読み込んで利用する。
@@ -3439,7 +3479,7 @@ helpdesk-hosted のバージョン 1 を作成しています。
 デプロイが完了しました（102 秒）。
 ```
 
-確認：Foundry ポータルの［エージェント］の一覧に、`helpdesk-hosted` が、種類［ホスト］で表示される。
+確認：Foundry ポータルの［エージェント］の一覧に、Hosted Agent `helpdesk-hosted` が、種類［ホスト］で表示される。
 
 ![07-02](images/ch7-02-agent-list-marked.png)
 *Foundry ポータルの［エージェント］の画面。Hosted Agent と Prompt Agent が表示された状態*
@@ -3458,12 +3498,12 @@ python src/07-hosted-agent/invoke.py helpdesk-hosted "2022-10-03 に購入した
 python src/07-hosted-agent/invoke.py helpdesk-hosted "営業部の PC のうち、2026 年 12 月 1 日の時点で買い替えの対象になる PC の資産番号と、買い替える場合の 1 台の上限額を教えてください。"
 ```
 
-2. Foundry ポータルで `helpdesk-hosted` を開き、プレイグラウンドのチャットで 1 つ目の質問を送信する
+2. Foundry ポータルで Hosted Agent `helpdesk-hosted` を開き、プレイグラウンドのチャットで 1 つ目の質問を送信する
 
 ![07-03](images/ch7-03-playground-marked.png)
-*helpdesk-hosted のプレイグラウンドの画面。左に回答、右に実行環境のログが表示された状態*
+*Hosted Agent helpdesk-hosted のプレイグラウンドの画面。左に回答、右に実行環境のログが表示された状態*
 
-3. 回答の下の［トレース］を選択し、`check_replacement` の［ツールの実行］を選択する
+3. 回答の下の［トレース］を選択し、自作の関数 `check_replacement` の［ツールの実行］を選択する
 
 ![07-04](images/ch7-04-trace-marked.png)
 *トレースの詳細の画面。自作の関数の実行を選択し、入力と出力が表示された状態*
@@ -3474,7 +3514,7 @@ python src/07-hosted-agent/invoke.py helpdesk-hosted "営業部の PC のうち�
 |---|---|
 | localhost と Foundry で、同じ質問に対する回答の内容 | 一致する。買い替えの対象であり、上限額は 400,000 円である |
 | 営業部の買い替えの対象 | `PC-009`、`PC-010`、`PC-011` であり、上限額は 200,000 円である |
-| トレースの `check_replacement` | 入力が `2022-10-03`、出力が「買い替えの対象」であり、処理の時間は数ミリ秒である |
+| トレースの、自作の関数 `check_replacement` | 入力が `2022-10-03`、出力が「買い替えの対象」であり、処理の時間は数ミリ秒である |
 | トレースの `knowledge_base_retrieve` | Toolbox を経由して、ナレッジ ベースを検索している |
 
 # 8. Workflow のデプロイ
@@ -3775,7 +3815,7 @@ flowchart LR
 
 ### ファイルの構成
 
-ファイルの構成と、デプロイの構成（コードの形式、デプロイの手段、CPU とメモリ、ランタイム）は、`helpdesk-hosted` と同じである。`deploy.py` は、エージェントの名前に、`.env` の `WORKFLOW_AGENT_NAME` の値を利用する。
+ファイルの構成と、デプロイの構成（コードの形式、デプロイの手段、CPU とメモリ、ランタイム）は、Hosted Agent `helpdesk-hosted` と同じである。`deploy.py` は、エージェントの名前に、`.env` の `WORKFLOW_AGENT_NAME` の値を利用する。
 
 ```text
 src/08-workflow/
@@ -3871,9 +3911,14 @@ if __name__ == "__main__":
 
 ## 8.3 ハンズオン
 
+- .env を設定する
+- (テスト) localhost で Workflow を実行する
+- Foundry に Workflow をデプロイする
+- (テスト) Foundry の Workflow を呼び出す
+
 ### .env を設定する
 
-`.env` を VS Code で開き、次の値を、新しく作成する Workflow の名前に書き換えて保存する。複数人で 1 つのプロジェクトを利用する場合は、末尾に自身の番号を付ける（例：`purchase-workflow-01`）。モデルのデプロイと Toolbox は、`helpdesk-hosted` と同じ設定を利用するため、変更は不要である。
+`.env` を VS Code で開き、次の値を、新しく作成する Workflow の名前に書き換えて保存する。複数人で 1 つのプロジェクトを利用する場合は、末尾に自身の番号を付ける（例：`purchase-workflow-01`）。モデルのデプロイと Toolbox は、Hosted Agent `helpdesk-hosted` と同じ設定を利用するため、変更は不要である。
 
 書き換える前：
 
@@ -3918,7 +3963,7 @@ python src/08-workflow/invoke.py local "現在の PC の購入日：2025-10-06�
 python src/08-workflow/deploy.py
 ```
 
-確認：「デプロイが完了しました」と表示され、Foundry ポータルの［エージェント］の一覧に `purchase-workflow` が表示される。
+確認：「デプロイが完了しました」と表示され、Foundry ポータルの［エージェント］の一覧に Workflow `purchase-workflow` が表示される。
 
 ### (テスト) Foundry の Workflow を呼び出す
 
@@ -3940,17 +3985,17 @@ python src/08-workflow/invoke.py purchase-workflow "現在の PC の購入日：
 | 2022-10-03 に購入、高性能、350,000 円 | 部長の承認に進む | すべての項目が規則と最小要件に適合し、金額が 200,000 円を超える |
 | 2025-10-06 に購入、高性能、350,000 円 | 差し戻し | 購入から 4 年が経過していない |
 
-2. Foundry ポータルで `purchase-workflow` を開き、プレイグラウンドのチャットで、2 つ目の申請と同じ内容を送信する
+2. Foundry ポータルで Workflow `purchase-workflow` を開き、プレイグラウンドのチャットで、2 つ目の申請と同じ内容を送信する
 
 ![08-01](images/ch8-01-playground-marked.png)
-*purchase-workflow のプレイグラウンドの画面。審査の結果が表示された状態*
+*Workflow purchase-workflow のプレイグラウンドの画面。審査の結果が表示された状態*
 
 3. 回答の下の［トレース］を選択する。各手順の左の記号を選択して内訳を折りたたむと、4 つの手順が順に表示される
 
 ![08-02](images/ch8-02-trace-marked.png)
 *トレースの詳細の画面。4 つの手順の実行の順序と所要時間が表示された状態*
 
-確認：`check_date`、`check_policy`、`check_spec`、`decide` が順に実行され、モデルを利用しない `check_date` の所要時間は数ミリ秒である。`check_policy` の内訳を展開すると、ナレッジ ベースの検索の語句と結果を確認可能である。
+確認：4 つの手順（`check_date`、`check_policy`、`check_spec`、`decide`）が順に実行され、モデルを利用しない購入日の検査 `check_date` の所要時間は数ミリ秒である。規則との照合 `check_policy` の内訳を展開すると、ナレッジ ベースの検索の語句と結果を確認可能である。
 
 # 9. （オプション） MCP サーバーのホスト
 
@@ -4399,6 +4444,17 @@ async def main() -> None:
 
 ## 9.3 ハンズオン
 
+- Azure Functions Core Tools をインストールする
+- (テスト) localhost で MCP サーバーを実行する
+- Azure Functions を作成する
+- Azure Functions にコードをデプロイする
+- (テスト) Azure の MCP サーバーを呼び出す
+- Toolbox に MCP サーバーを追加する
+  - キーの取得：Azure ポータルで、MCP サーバーの呼び出しに必要なキーをコピーする
+  - ツールの追加：Foundry ポータルで、Toolbox `helpdesk-tools` に、キーベースのツール `purchase-mcp` を追加し、新しいバージョンを既定値に設定する
+  - エージェントが利用する Toolbox のバージョンの切り替え：Foundry ポータルで、Prompt Agent `helpdesk-prompt` が利用する Toolbox を、新しいバージョンに切り替える
+- (テスト) エージェントから MCP サーバーを呼び出す
+
 ### Azure Functions Core Tools をインストールする
 
 1. Azure Functions Core Tools をインストールする（[MS Learn：Core Tools を使用してローカルで Azure Functions を開発する › Azure Functions Core Tools をインストールする](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-run-local?pivots=programming-language-python#install-the-azure-functions-core-tools)）
@@ -4501,7 +4557,7 @@ list_requests：[{"番号": 1, "資産番号": "PC-001", "金額": 300000, "状�
 
 7. ［確認および作成］のタブで内容を確認し、［作成］を選択する
 
-確認：デプロイの完了後、`func-fdyagenthandson` の［概要］の［状態］に、［実行中］と表示される。
+確認：デプロイの完了後、関数アプリ `func-fdyagenthandson` の［概要］の［状態］に、［実行中］と表示される。
 
 ### Azure Functions にコードをデプロイする
 
@@ -4513,14 +4569,14 @@ func azure functionapp publish func-fdyagenthandson
 cd ../../..
 ```
 
-確認：「The deployment was successful!」と、3 つの関数が表示される。Azure ポータルの `func-fdyagenthandson` の［概要］の［関数］にも、3 つの関数が表示される。
+確認：「The deployment was successful!」と、3 つの関数が表示される。Azure ポータルの関数アプリ `func-fdyagenthandson` の［概要］の［関数］にも、3 つの関数が表示される。
 
 ![09-06](images/ch9-06-functions-marked.png)
-*func-fdyagenthandson の［概要］の画面。3 つの関数が表示された状態*
+*関数アプリ func-fdyagenthandson の［概要］の画面。3 つの関数が表示された状態*
 
 ### (テスト) Azure の MCP サーバーを呼び出す
 
-1. `func-fdyagenthandson` の［概要］で、［既定のドメイン］の値を確認する
+1. 関数アプリ `func-fdyagenthandson` の［概要］で、［既定のドメイン］の値を確認する
 2. MCP サーバーのキー（`mcp_extension`）を環境変数に設定し、MCP サーバーを呼び出す。`client.py` の引数には、MCP のエンドポイントを指定する
 
 Windows（PowerShell）の場合：
@@ -4537,23 +4593,23 @@ export MCP_SERVER_KEY=$(az functionapp keys list --resource-group rg-fdyagenthan
 python src/09-mcp-server/client.py https://<既定のドメイン>/runtime/webhooks/mcp
 ```
 
-確認：localhost と同じ、3 つのツールの一覧が表示される。申請は未登録のため、`list_requests` の結果は空（`[]`）である。
+確認：localhost と同じ、3 つのツールの一覧が表示される。申請は未登録のため、一覧のツール `list_requests` の結果は空（`[]`）である。
 
 ### Toolbox に MCP サーバーを追加する
 
 **<キーの取得>**
 
-Azure ポータルで `func-fdyagenthandson` を開き、左のメニューの［関数］>［アプリ キー］を選択して、［システム キー］の `mcp_extension` の値をコピーする（[MS Learn：Azure Functions 上の MCP サーバーを Foundry Agent Service エージェントに接続する › 資格情報の取得](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-mcp-foundry-tools#get-credentials)）。
+Azure ポータルで、関数アプリ `func-fdyagenthandson` を開き、左のメニューの［関数］>［アプリ キー］を選択して、［システム キー］の `mcp_extension`（MCP サーバーのキー）の値をコピーする（[MS Learn：Azure Functions 上の MCP サーバーを Foundry Agent Service エージェントに接続する › 資格情報の取得](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-mcp-foundry-tools#get-credentials)）。
 
 ![09-07](images/ch9-07-app-keys-marked.png)
-*func-fdyagenthandson の［アプリ キー］の画面。システム キーに mcp_extension が表示された状態*
+*関数アプリ func-fdyagenthandson の［アプリ キー］の画面。システム キーに mcp_extension が表示された状態*
 
 **<ツールの追加>**
 
-1. Foundry ポータルの左のメニューの［ツール］で `helpdesk-tools` を開き、［追加］>［ツールの追加］を選択する
+1. Foundry ポータルの左のメニューの［ツール］で Toolbox `helpdesk-tools` を開き、［追加］>［ツールの追加］を選択する
 
 ![09-08](images/ch9-08-add-tool-marked.png)
-*helpdesk-tools の画面。ツールの追加のメニューを開いた状態*
+*Toolbox helpdesk-tools の画面。ツールの追加のメニューを開いた状態*
 
 2. ［カスタム］のタブで、［モデル コンテキスト プロトコル (MCP)］を選択し、［作成］を選択する
 
@@ -4572,44 +4628,46 @@ Azure ポータルで `func-fdyagenthandson` を開き、左のメニューの�
 ![09-10](images/ch9-10-mcp-key-marked.png)
 *［モデル コンテキスト プロトコル ツールの追加］の画面。キーの値を入力する前の状態*
 
-4. `purchase-mcp` の［⋮］>［構成］を選択し、承認の設定に［すべてのツールを常に自動承認する］を選択して、［適用］を選択する
+4. 追加したツール `purchase-mcp` の［⋮］>［構成］を選択し、承認の設定に［すべてのツールを常に自動承認する］を選択して、［適用］を選択する
 
 ![09-11](images/ch9-11-approval-marked.png)
-*purchase-mcp の構成の画面。自動承認を選択した状態*
+*ツール purchase-mcp の構成の画面。自動承認を選択した状態*
 
 > [!NOTE]
 > **解説：ツールの承認と、利用者の権限**
 >
 > 承認の設定は、ツールを呼び出す前に、利用者に確認を求める機能である。確認の処理は、エージェントの実行環境や、エージェントを呼び出すアプリケーションが担当する（[MS Learn：ホストされているエージェントでツールボックスを使用する › ツールの承認を強制する](https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/tools/use-toolbox-hosted-agent#enforce-tool-approval)）。利用者の権限の確認は含まないため、ツールの利用を利用者ごとに制御する場合は、MCP サーバーで権限を確認する。
 
-5. 右上の［保存］を選択し、バージョン 2 を作成する
-6. 上部のバージョンのメニューを開き、［既定値として設定］を選択する。保存のみでは、既定のバージョンは、バージョン 1 のままである
+5. 右上の［保存］を選択し、Toolbox の新しいバージョンを作成する
+6. 上部のバージョンのメニューを開き、［既定値として設定］を選択する。保存のみでは、既定のバージョンは変わらない
 
 ![09-12](images/ch9-12-default-version-marked.png)
-*helpdesk-tools のバージョンのメニューを開いた画面。バージョン 1 が既定の状態*
+*Toolbox helpdesk-tools のバージョンのメニューを開いた画面。新しいバージョン（v2）を、既定値に設定する前の状態*
 
-**<エージェントが利用するバージョンの切り替え>**
+**<エージェントが利用する Toolbox のバージョンの切り替え>**
 
-1. `helpdesk-prompt` を開き、［ツール］の `helpdesk-tools` の［⋮］>［バージョンの切り替え］を選択する
+1. Prompt Agent `helpdesk-prompt` を開き、［ツール］の Toolbox `helpdesk-tools` の［⋮］>［バージョンの切り替え］を選択する
 
 ![09-13](images/ch9-13-switch-menu-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。Toolbox のメニューを開いた状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。Toolbox のメニューを開いた状態*
 
-2. ［バージョン 2］を選択し、［切り替え］を選択して、右上の［保存］を選択する
+2. 作成した Toolbox のバージョン（番号が最も大きいバージョン）を選択し、［切り替え］を選択する
 
 ![09-14](images/ch9-14-switch-version-marked.png)
-*［ツールボックスのバージョンを切り替える］の画面。バージョン 2 を選択した状態*
+*［ツールボックスのバージョンを切り替える］の画面。新しいバージョン（バージョン 2）を選択した状態*
+
+3. 右上の［保存］を選択する。Prompt Agent `helpdesk-prompt` の新しいバージョンが作成される
 
 ### (テスト) エージェントから MCP サーバーを呼び出す
 
-1. `helpdesk-prompt` のチャットで、次の依頼を送信する
+1. Prompt Agent `helpdesk-prompt` のチャットで、次の依頼を送信する
 
 ```text
 購入申請を登録してください。買い替える PC の資産番号は PC-004、金額は 350,000 円です。
 ```
 
 ![09-15](images/ch9-15-submit-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。申請の登録の結果が表示された状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。申請の登録の結果が表示された状態*
 
 2. 続けて、次の依頼を送信する
 
@@ -4618,7 +4676,7 @@ Azure ポータルで `func-fdyagenthandson` を開き、左のメニューの�
 ```
 
 ![09-16](images/ch9-16-approve-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。承認の結果と、申請の一覧が表示された状態*
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。承認の結果と、申請の一覧が表示された状態*
 
 確認：申請 1 の状態が「承認待ち」から「承認済み」に変わる。
 
@@ -4628,7 +4686,7 @@ Azure ポータルで `func-fdyagenthandson` を開き、左のメニューの�
 python src/07-hosted-agent/invoke.py helpdesk-hosted "購入申請の一覧を表示してください。"
 ```
 
-確認：`purchase-mcp___list_requests` が呼び出され、同じ一覧が表示される。Hosted Agent は、Toolbox の既定のバージョンを利用するため、コードの変更と再デプロイは不要である。
+確認：MCP サーバーの一覧のツール `purchase-mcp___list_requests` が呼び出され、同じ一覧が表示される。Hosted Agent は、Toolbox の既定のバージョンを利用するため、コードの変更と再デプロイは不要である。
 
 この構成では、エージェントを利用するすべてのユーザーが、申請の承認も実行可能である。MCP サーバーが受け取る情報は共通のキーのみであり、利用者の識別は不可のためである。
 
@@ -4734,6 +4792,7 @@ flowchart LR
   - [アプリ ロール](#アプリ-ロール)
 - [10.2 設計](#102-設計)
   - [全体の構成](#全体の構成-1)
+  - [エージェントごとの Toolbox のバージョン](#エージェントごとの-toolbox-のバージョン)
   - [アプリ登録](#アプリ登録)
   - [アプリ ロールの割り当て](#アプリ-ロールの割り当て)
   - [認可のコード](#認可のコード)
@@ -4745,6 +4804,7 @@ flowchart LR
   - [Toolbox の接続(Connection) を変更する](#toolbox-の接続connection-を変更する)
   - [(テスト) アプリ ロールを割り当てた利用者で呼び出す](#テスト-アプリ-ロールを割り当てた利用者で呼び出す)
   - [(テスト) アプリ ロールがない利用者で呼び出す](#テスト-アプリ-ロールがない利用者で呼び出す)
+  - [(後処理) Toolbox の既定のバージョンを購入申請のツールの追加前に戻す](#後処理-toolbox-の既定のバージョンを購入申請のツールの追加前に戻す)
 
 ## 10.1 基礎知識
 
@@ -4833,6 +4893,16 @@ block-beta
     classDef box fill:#ffffff,stroke:#495057
     class EN,US,AG,MS box
 ```
+
+**<サインインの依頼への対応>**
+
+OAuth ID パススルーでは、利用者のトークンが未取得の場合に、エージェントの回答の代わりに、サインインの依頼（`oauth_consent_request`）が返却される。依頼には、サインインの画面の URL が含まれる（[MS Learn：モデル コンテキスト プロトコル (MCP) ツールの認証を設定する › OAuth ID パススルーを使用したフロー](https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/mcp-authentication#flow-using-oauth-identity-passthrough)）。利用者が依頼を受け取るには、エージェントの呼び出し元に、依頼を返却する必要がある。
+
+| エージェントの種類 | サインインの依頼の返却 |
+|---|---|
+| Prompt Agent | Foundry が、依頼を呼び出し元に返却する |
+| Hosted Agent（エージェント） | エージェントを公開するサーバー（`ResponsesHostServer`）が、依頼を呼び出し元に返却する |
+| Hosted Agent（Workflow） | 手順の中でエージェントを実行する場合は、依頼を呼び出し元に返却する処理を、コードで実装する必要がある。実装がない場合は、エラーで終了する |
 
 ### アプリ ロール
 
@@ -4964,7 +5034,7 @@ def list_my_items(context: MCPToolContext) -> str:
 
 ### 全体の構成
 
-**接続(Connection) の認証を、共有認証のキーベースから、個別認証の OAuth ID パススルーに変更し、`approve_request` を、アプリ ロール `Request.Approve`（表示名：承認者）を割り当てた利用者（課長、部長）のみに許可する**。PC 購入ガイドラインでは、200,000 円以下の購入は課長、200,000 円を超える購入は部長が承認する。
+**接続(Connection) の認証を、共有認証のキーベースから、個別認証の OAuth ID パススルーに変更し、承認のツール `approve_request` を、アプリ ロール `Request.Approve`（表示名：承認者）を割り当てた利用者（課長、部長）のみに許可する**。PC 購入ガイドラインでは、200,000 円以下の購入は課長、200,000 円を超える購入は部長が承認する。
 
 ```mermaid
 %%{init: {"layout": "dagre", "look": "classic", "theme": "default", "block": {"padding": 0}}}%%
@@ -4997,8 +5067,19 @@ block-beta
 | 認可 | `submit_request`（登録） | すべての利用者 | 同左 |
 | 認可 | `approve_request`（承認） | すべての利用者 | アプリ ロール `Request.Approve` を割り当てた利用者のみ |
 
-- **個別認証の方式**：OAuth ID パススルーを選択する。独自の MCP サーバーを、Foundry ポータルのエージェントから呼び出す構成に対応する方式である
-- **Toolbox の既定のバージョン**：バージョン 1 に戻す。既定のバージョンを利用する Workflow は、利用者のサインインに対応しないためである。新しいバージョンは、`helpdesk-prompt` で指定する
+個別認証の方式は、OAuth ID パススルーを選択する。独自の MCP サーバーを、Foundry ポータルのエージェントから呼び出す構成に対応する方式である。
+
+### エージェントごとの Toolbox のバージョン
+
+**OAuth ID パススルーのツールは、Prompt Agent `helpdesk-prompt` のみで利用する。Hosted Agent と Workflow は、購入申請のツールを追加する前の、Toolbox のバージョンを利用する**。
+
+| エージェント | Toolbox のバージョン | 購入申請のツール | サインインの依頼への対応 |
+|---|---|---|---|
+| `helpdesk-prompt`<br>（Prompt Agent） | 新しいバージョンを、エージェントの設定で指定 | 利用する | 対応（チャットの画面に依頼を表示） |
+| `helpdesk-hosted`<br>（Hosted Agent） | 指定なし（既定のバージョン） | 利用しない | 対応（ターミナルにサインインの URL を表示） |
+| `purchase-workflow`<br>（Workflow） | 指定なし（既定のバージョン） | 利用しない | **未対応**（依頼を返却する処理を実装していない） |
+
+Toolbox は、サインインが必要なツールを 1 つでも含む場合、サインインが完了するまで、全体が利用不可になる。既定のバージョンに OAuth ID パススルーのツールを含めると、サインインの依頼に未対応の Workflow `purchase-workflow` は、ナレッジ ベースの検索も失敗し、エラーで終了する。このため、既定のバージョンは、購入申請のツールを追加する前のバージョンに戻す。
 
 ### アプリ登録
 
@@ -5006,8 +5087,10 @@ block-beta
 
 | アプリ登録 | 表す対象 | 名前 | 作成の方法 | 設定 |
 |---|---|---|---|---|
-| リソース | MCP サーバー | <span style='white-space:nowrap'>`app-fdyagenthandson-mcp`</span> | <span style='white-space:nowrap'>Azure Functions の MCP 認証を<br>有効にする際に、自動で作成</span> | ・アプリ ロール `Request.Approve`（表示名：承認者）<br>・承認済みのクライアント（`app-fdyagenthandson-foundry`） |
+| リソース | MCP サーバー | <span style='white-space:nowrap'>`app-fdyagenthandson-mcp`</span> | <span style='white-space:nowrap'>Azure Functions の MCP 認証を<br>有効にする際に、自動で作成</span> | ・アプリ ロール `Request.Approve`（表示名：承認者）<br>・承認済みのクライアント（Foundry のアプリ登録 `app-fdyagenthandson-foundry`） |
 | クライアント | <span style='white-space:nowrap'>接続(Connection)</span> | <span style='white-space:nowrap'>`app-fdyagenthandson-foundry`</span> | <span style='white-space:nowrap'>Microsoft Entra 管理センターで登録</span> | ・クライアント シークレット<br>・リダイレクト URI |
+
+名前の先頭の `app-` は、アプリ登録であることを示す。末尾は、アプリ登録が表す対象を示し、`-mcp` は MCP サーバー、`-foundry` は Foundry の接続(Connection) である。
 
 ### アプリ ロールの割り当て
 
@@ -5040,7 +5123,7 @@ flowchart LR
 
 | # | スコープ<br>（ロールを定義するアプリケーション） | ロール | セキュリティ プリンシパル<br>（割り当て先） | 用途 |
 |---|---|---|---|---|
-| 1 | エンタープライズ アプリケーション<br>`app-fdyagenthandson-mcp` | `Request.Approve`<br>（アプリ ロール。表示名：承認者） | 承認を担当する社員<br>（ユーザー プリンシパル） | `approve_request` の呼び出し |
+| 1 | MCP サーバーのエンタープライズ アプリケーション<br>`app-fdyagenthandson-mcp` | `Request.Approve`<br>（アプリ ロール。表示名：承認者） | 承認を担当する社員<br>（ユーザー プリンシパル） | 承認のツール `approve_request` の呼び出し |
 
 ### 認可のコード
 
@@ -5083,21 +5166,45 @@ def approve_request(
 
 ## 10.3 ハンズオン
 
+- MCP サーバーをアプリ登録する（MCP 認証を有効にする）
+  - Azure ポータルで MCP 認証を有効にし、MCP サーバーのアプリ登録 `app-fdyagenthandson-mcp` を作成する
+  - キーによる呼び出しが拒否されることを確認する
+- アプリ ロールを割り当てる
+  - アプリ ロールの作成：Microsoft Entra 管理センターで、MCP サーバーのアプリ登録 `app-fdyagenthandson-mcp` に、承認者のアプリ ロール `Request.Approve` を作成する
+  - アプリ ロールの割り当て：Microsoft Entra 管理センターで、承認を担当するユーザーに、アプリ ロール `Request.Approve` を割り当てる
+- Azure Functions に認可のコードをデプロイする
+  - ターミナルで、デプロイ済みのコードを、アプリ ロール `Request.Approve` を割り当てた利用者のみに承認を許可するコードに更新する
+- クライアントをアプリ登録する
+  - アプリ登録の作成：Microsoft Entra 管理センターで、クライアント（Foundry）のアプリ登録 `app-fdyagenthandson-foundry` と、クライアント シークレットを作成する
+  - 利用者の同意の省略：Microsoft Entra 管理センターで、MCP サーバーのアプリ登録 `app-fdyagenthandson-mcp` の承認済みのクライアントに、Foundry のアプリ登録 `app-fdyagenthandson-foundry` を追加する
+  - MCP サーバーを呼び出すクライアントの許可：Azure ポータルで、MCP 認証の許可されたクライアントに、Foundry のアプリ登録 `app-fdyagenthandson-foundry` を追加する
+- Toolbox の接続(Connection) を変更する
+  - ツールの追加：Foundry ポータルで、Toolbox `helpdesk-tools` から、キーベースのツール `purchase-mcp` を削除し、OAuth ID パススルーのツール `purchase-mcp-oauth` を追加する
+  - リダイレクト URI の登録：Microsoft Entra 管理センターで、クライアント（Foundry）のアプリ登録 `app-fdyagenthandson-foundry` に、ツールの追加の際に表示された URL を登録する
+  - Toolbox の新しいバージョンの作成：Foundry ポータルで、ツールの自動承認を設定し、Toolbox の変更を保存する
+  - エージェントが利用する Toolbox のバージョンの切り替え：Foundry ポータルで、Prompt Agent `helpdesk-prompt` が利用する Toolbox を、新しいバージョンに切り替える
+- (テスト) アプリ ロールを割り当てた利用者で呼び出す
+  - 承認者がサインインし、申請の登録と承認の両方に成功することを確認する
+- (テスト) アプリ ロールがない利用者で呼び出す
+  - ほかの社員がサインインし、申請の登録に成功し、承認が拒否されることを確認する
+- (後処理) Toolbox の既定のバージョンを購入申請のツールの追加前に戻す
+  - Foundry ポータルで、Hosted Agent と Workflow が利用するバージョンを変更し、両方が動作する状態に戻す
+
 ### MCP サーバーをアプリ登録する（MCP 認証を有効にする）
 
 Azure Functions の MCP 認証を有効にし、MCP サーバーを表すリソースのアプリ登録を作成する。MCP サーバーの認証は、キーの確認から、アクセス トークンの検証に変わる。
 
-1. Azure ポータルで `func-fdyagenthandson` を開き、左のメニューの［AI］を選択して、［MCP 認証を有効にする］を選択する
+1. Azure ポータルで、関数アプリ `func-fdyagenthandson` を開き、左のメニューの［AI］を選択して、［MCP 認証を有効にする］を選択する
 
 ![10-01](images/ch10-01-mcp-auth-marked.png)
-*func-fdyagenthandson の［AI］の画面。MCP 認証を有効にする前の状態*
+*関数アプリ func-fdyagenthandson の［AI］の画面。MCP 認証を有効にする前の状態*
 
 2. ［アプリの登録］が［新規作成］であることを確認し、［アプリ登録名］に `app-fdyagenthandson-mcp` を入力して、［保存］を選択する
 
 ![10-02](images/ch10-02-enable-auth-marked.png)
-*func-fdyagenthandson の［MCP 認証を有効にする］の画面。アプリ登録名を入力した状態*
+*関数アプリ func-fdyagenthandson の［MCP 認証を有効にする］の画面。アプリ登録名を入力した状態*
 
-確認：［認証］に［オン］と表示される。アプリ登録 `app-fdyagenthandson-mcp` が作成され、キーによる MCP サーバーの呼び出しは無効になる。
+確認：［認証］に［オン］と表示される。MCP サーバーのアプリ登録 `app-fdyagenthandson-mcp` が作成され、キーによる MCP サーバーの呼び出しは無効になる。
 
 3. キーを環境変数に設定したターミナルで、MCP サーバーを再度呼び出す
 
@@ -5109,14 +5216,14 @@ python src/09-mcp-server/client.py https://<既定のドメイン>/runtime/webho
 
 ### アプリ ロールを割り当てる
 
-リソースのアプリ登録に、アプリ ロール `Request.Approve`（表示名：承認者）を作成し、承認を担当するユーザーに割り当てる。
+MCP サーバーのアプリ登録 `app-fdyagenthandson-mcp` に、アプリ ロール `Request.Approve`（表示名：承認者）を作成し、承認を担当するユーザーに割り当てる。
 
 **<アプリ ロールの作成>**
 
-1. ブラウザーで [Microsoft Entra 管理センター](https://entra.microsoft.com) を開き、［アプリの登録］の［すべてのアプリケーション］で、`app-fdyagenthandson-mcp` を選択する
+1. ブラウザーで [Microsoft Entra 管理センター](https://entra.microsoft.com) を開き、［アプリの登録］の［すべてのアプリケーション］で、MCP サーバーのアプリ登録 `app-fdyagenthandson-mcp` を選択する
 
 ![10-03](images/ch10-03-app-registrations-marked.png)
-*Microsoft Entra 管理センターの［アプリの登録］の画面。［すべてのアプリケーション］に app-fdyagenthandson-mcp が表示された状態*
+*Microsoft Entra 管理センターの［アプリの登録］の画面。［すべてのアプリケーション］に、MCP サーバーのアプリ登録 app-fdyagenthandson-mcp が表示された状態*
 
 2. ［アプリ ロール］>［アプリ ロールの作成］を選択し、次の値を入力して、［適用］を選択する
 
@@ -5128,19 +5235,19 @@ python src/09-mcp-server/client.py https://<既定のドメイン>/runtime/webho
 | 説明 | 購入申請を承認するツール（approve_request）を利用可能にする |
 
 ![10-04](images/ch10-04-app-role-marked.png)
-*app-fdyagenthandson-mcp の［作成 アプリ ロール］の画面。値を入力した状態*
+*MCP サーバーのアプリ登録 app-fdyagenthandson-mcp の［作成 アプリ ロール］の画面。値を入力した状態*
 
 **<アプリ ロールの割り当て>**
 
 1. 同じアプリ登録の［概要］で、［サービス プリンシパルの作成］を選択する。ロールの割り当て先を管理する、エンタープライズ アプリケーションが作成される
 
 ![10-05](images/ch10-05-service-principal-marked.png)
-*app-fdyagenthandson-mcp の［概要］の画面。サービス プリンシパルを作成する前の状態*
+*MCP サーバーのアプリ登録 app-fdyagenthandson-mcp の［概要］の画面。サービス プリンシパルを作成する前の状態*
 
-2. 左のメニューの［エンタープライズ アプリ］で `app-fdyagenthandson-mcp` を開き、［ユーザーとグループ］>［ユーザーまたはグループの追加］を選択する
+2. 左のメニューの［エンタープライズ アプリ］で、MCP サーバーのエンタープライズ アプリケーション `app-fdyagenthandson-mcp` を開き、［ユーザーとグループ］>［ユーザーまたはグループの追加］を選択する
 
 ![10-06](images/ch10-06-users-and-groups-marked.png)
-*エンタープライズ アプリケーション app-fdyagenthandson-mcp の［ユーザーとグループ］の画面。一覧に、割り当て済みのユーザーが表示された状態*
+*MCP サーバーのエンタープライズ アプリケーション app-fdyagenthandson-mcp の［ユーザーとグループ］の画面。一覧に、割り当て済みのユーザーが表示された状態*
 
 3. ［割り当ての追加］の［ユーザーとグループ］を選択する。承認を担当するユーザーを選択し、［選択］を選択する
 
@@ -5156,7 +5263,7 @@ python src/09-mcp-server/client.py https://<既定のドメイン>/runtime/webho
 
 ### Azure Functions に認可のコードをデプロイする
 
-`approve_request` で、利用者のアプリ ロールを確認するコードを、Azure Functions にデプロイする。ターミナルで、次のコマンドを実行する。
+デプロイ済みの MCP サーバーのコードを、承認のツール `approve_request` で利用者のアプリ ロールを確認するコードに更新する。更新後のコードは、MCP 認証が追加する利用者の情報と、アプリ ロールの値 `Request.Approve` を参照する。ターミナルで、次のコマンドを実行する。
 
 ```bash
 cd src/10-mcp-authorization/server
@@ -5168,7 +5275,7 @@ cd ../../..
 
 ### クライアントをアプリ登録する
 
-Foundry の接続(Connection) を表すクライアントを、アプリ登録で登録し、MCP サーバーの利用を許可する。
+MCP サーバーを呼び出すクライアントである、Foundry の接続(Connection) を、アプリ登録 `app-fdyagenthandson-foundry` として登録し、MCP サーバーの利用を許可する。
 
 **<アプリ登録の作成>**
 
@@ -5185,38 +5292,38 @@ Foundry の接続(Connection) を表すクライアントを、アプリ登録�
 3. ［概要］の［アプリケーション (クライアント) ID］と［ディレクトリ (テナント) ID］の値を控える
 
 ![10-11](images/ch10-11-client-ids-marked.png)
-*app-fdyagenthandson-foundry の［概要］の画面。クライアント ID とテナント ID の位置*
+*クライアント（Foundry）のアプリ登録 app-fdyagenthandson-foundry の［概要］の画面。クライアント ID とテナント ID の位置*
 
 4. ［証明書とシークレット］>［新しいクライアント シークレット］を選択する。［説明］に `foundry-connection` を入力し、［追加］を選択する
 
 ![10-12](images/ch10-12-client-secret-marked.png)
-*app-fdyagenthandson-foundry の［証明書とシークレット］の画面。クライアント シークレットの説明を入力した状態*
+*クライアント（Foundry）のアプリ登録 app-fdyagenthandson-foundry の［証明書とシークレット］の画面。クライアント シークレットの説明を入力した状態*
 
-5. `foundry-connection` の行の［値］をコピーし、控える。値の全体が表示されるのは、作成の直後のみである
+5. 作成したクライアント シークレット `foundry-connection` の［値］をコピーし、控える。値の全体が表示されるのは、作成の直後のみである
 
 ![10-13](images/ch10-13-secret-value-marked.png)
-*app-fdyagenthandson-foundry の［証明書とシークレット］の画面。作成したクライアント シークレットの［値］の位置*
+*クライアント（Foundry）のアプリ登録 app-fdyagenthandson-foundry の［証明書とシークレット］の画面。作成したクライアント シークレットの［値］の位置*
 
 **<利用者の同意の省略>**
 
-`app-fdyagenthandson-mcp` の承認済みのクライアントに、`app-fdyagenthandson-foundry` を追加する。このクライアントでは、利用者による同意の操作が省略される（[MS Learn：組み込みの MCP サーバー承認を構成する (プレビュー) › Entra ID の同意の作成](https://learn.microsoft.com/ja-jp/azure/app-service/configure-authentication-mcp#entra-id-consent-authoring)）。
+MCP サーバーのアプリ登録 `app-fdyagenthandson-mcp` に、承認済みのクライアントとして、クライアント（Foundry）のアプリ登録 `app-fdyagenthandson-foundry` を追加する。承認済みのクライアントから MCP サーバーを利用する場合は、利用者による同意の操作が省略される（[MS Learn：組み込みの MCP サーバー承認を構成する (プレビュー) › Entra ID の同意の作成](https://learn.microsoft.com/ja-jp/azure/app-service/configure-authentication-mcp#entra-id-consent-authoring)）。
 
-1. ［アプリの登録］で `app-fdyagenthandson-mcp` を開き、［API の公開］>［クライアント アプリケーションの追加］を選択する
-2. `app-fdyagenthandson-foundry` のクライアント ID を入力し、`user_impersonation` のスコープを選択して、［アプリケーションの追加］を選択する
+1. ［アプリの登録］で、MCP サーバーのアプリ登録 `app-fdyagenthandson-mcp` を開き、［API の公開］>［クライアント アプリケーションの追加］を選択する
+2. クライアント（Foundry）のアプリ登録 `app-fdyagenthandson-foundry` のクライアント ID を入力し、スコープ `user_impersonation` を選択して、［アプリケーションの追加］を選択する
 
 ![10-14](images/ch10-14-authorize-client-marked.png)
-*app-fdyagenthandson-mcp の［API の公開］の画面。追加するクライアント ID を入力し、スコープを選択した状態*
+*MCP サーバーのアプリ登録 app-fdyagenthandson-mcp の［API の公開］の画面。追加するクライアント ID を入力し、スコープを選択した状態*
 
 **<MCP サーバーを呼び出すクライアントの許可>**
 
-Azure Functions の MCP 認証の、許可されたクライアントに、`app-fdyagenthandson-foundry` を追加する。MCP 認証を有効にした時点では、VS Code のみが許可されている。
+Azure Functions の MCP 認証に、許可されたクライアントとして、クライアント（Foundry）のアプリ登録 `app-fdyagenthandson-foundry` を追加する。MCP 認証を有効にした時点では、VS Code のみが許可されている。
 
-1. Azure ポータルで `func-fdyagenthandson` の［設定］>［認証］を選択し、ID プロバイダーの［編集］を選択する
+1. Azure ポータルで、関数アプリ `func-fdyagenthandson` の［設定］>［認証］を選択し、ID プロバイダーの［編集］を選択する
 
 ![10-15](images/ch10-15-edit-provider-marked.png)
-*func-fdyagenthandson の［認証］の画面。ID プロバイダーに app-fdyagenthandson-mcp が表示された状態*
+*関数アプリ func-fdyagenthandson の［認証］の画面。ID プロバイダーに、MCP サーバーのアプリ登録 app-fdyagenthandson-mcp が表示された状態*
 
-2. ［許可されたクライアント アプリケーション］の編集の記号を選択する。`app-fdyagenthandson-foundry` のクライアント ID を追加し、［OK］を選択する
+2. ［許可されたクライアント アプリケーション］の編集の記号を選択する。クライアント（Foundry）のアプリ登録 `app-fdyagenthandson-foundry` のクライアント ID を追加し、［OK］を選択する
 
 ![10-16](images/ch10-16-allowed-client-marked.png)
 *［ID プロバイダーの編集］の画面。1 行目の VS Code に続けて、2 行目にクライアント ID を追加した状態*
@@ -5229,11 +5336,11 @@ Toolbox の接続(Connection) の認証を、キーベースから、OAuth ID �
 
 **<ツールの追加>**
 
-1. Foundry ポータルの左のメニューの［ツール］で `helpdesk-tools` を開き、`purchase-mcp` の［⋮］>［削除］を選択する
+1. Foundry ポータルの左のメニューの［ツール］で Toolbox `helpdesk-tools` を開き、キーベースのツール `purchase-mcp` の［⋮］>［削除］を選択する
 2. ［追加］>［ツールの追加］を選択する
 
 ![10-17](images/ch10-17-delete-tool-marked.png)
-*helpdesk-tools の画面。purchase-mcp のメニューを開いた状態*
+*Toolbox helpdesk-tools の画面。ツール purchase-mcp のメニューを開いた状態*
 
 3. ［カスタム］のタブで、［モデル コンテキスト プロトコル (MCP)］を選択し、［作成］を選択する
 
@@ -5245,12 +5352,12 @@ Toolbox の接続(Connection) の認証を、キーベースから、OAuth ID �
 | 項目 | 値 |
 |---|---|
 | 名前 | `purchase-mcp-oauth` |
-| リモート MCP サーバー エンドポイント | `purchase-mcp` と同じエンドポイント |
+| リモート MCP サーバー エンドポイント | キーベースのツール `purchase-mcp` と同じエンドポイント |
 | 認証 | OAuth ID パススルー |
-| クライアント ID、クライアント シークレット | `app-fdyagenthandson-foundry` の値 |
+| クライアント ID、クライアント シークレット | クライアント（Foundry）のアプリ登録 `app-fdyagenthandson-foundry` の値 |
 | トークン URL、URL の更新 | `https://login.microsoftonline.com/<テナント ID>/oauth2/v2.0/token` |
 | 認証 URL | `https://login.microsoftonline.com/<テナント ID>/oauth2/v2.0/authorize` |
-| スコープ | `api://<app-fdyagenthandson-mcp のクライアント ID>/user_impersonation offline_access` |
+| スコープ | `api://<MCP サーバーのアプリ登録のクライアント ID>/user_impersonation offline_access`<br>（MCP サーバーのアプリ登録：`app-fdyagenthandson-mcp`） |
 
 ![10-19](images/ch10-19-oauth-connection-marked.png)
 *［モデル コンテキスト プロトコル ツールの追加］の画面。クライアント シークレットを入力する前の状態*
@@ -5262,41 +5369,39 @@ Toolbox の接続(Connection) の認証を、キーベースから、OAuth ID �
 
 **<リダイレクト URI の登録>**
 
-Microsoft Entra 管理センターの［アプリの登録］で `app-fdyagenthandson-foundry` を開き、［Authentication］>［リダイレクト URI の追加］>［Web］を選択する。コピーした URL を入力し、［構成］を選択する。
+Microsoft Entra 管理センターの［アプリの登録］で、クライアント（Foundry）のアプリ登録 `app-fdyagenthandson-foundry` を開き、［Authentication］>［リダイレクト URI の追加］>［Web］を選択する。コピーした URL を入力し、［構成］を選択する。
 
 ![10-21](images/ch10-21-redirect-uri-marked.png)
-*app-fdyagenthandson-foundry の［Authentication］の画面。コピーした URL を入力した状態*
+*クライアント（Foundry）のアプリ登録 app-fdyagenthandson-foundry の［Authentication］の画面。コピーした URL を入力した状態*
 
-**<Toolbox のバージョンの作成>**
+**<Toolbox の新しいバージョンの作成>**
 
-1. Foundry ポータルの `helpdesk-tools` で、`purchase-mcp-oauth` の［⋮］>［構成］を選択する。承認の設定に［すべてのツールを常に自動承認する］を選択し、［適用］を選択する
+1. Foundry ポータルの Toolbox `helpdesk-tools` で、OAuth ID パススルーのツール `purchase-mcp-oauth` の［⋮］>［構成］を選択する。承認の設定に［すべてのツールを常に自動承認する］を選択し、［適用］を選択する。ツールを呼び出す前の、実行の確認を省略する設定である。利用者のサインインは、この設定とは別に必要である
 
 ![10-22](images/ch10-22-approval-marked.png)
-*helpdesk-tools の、purchase-mcp-oauth の構成の画面。自動承認を選択した状態*
+*Toolbox helpdesk-tools の、ツール purchase-mcp-oauth の構成の画面。自動承認を選択した状態*
 
-2. 右上の［保存］を選択し、バージョン 3 を作成する
-3. 上部のバージョンのメニューで［v1］を選択する。再度メニューを開き、［既定値として設定］を選択する。バージョン 2 は、キーによる呼び出しが無効になったため、利用不可である
+2. 右上の［保存］を選択し、Toolbox の新しいバージョンを作成する
 
-![10-23](images/ch10-23-default-version-marked.png)
-*helpdesk-tools のバージョンのメニューを開いた画面。バージョン 1 を既定値に設定した後の状態*
+**<エージェントが利用する Toolbox のバージョンの切り替え>**
 
-**<エージェントが利用するバージョンの切り替え>**
+1. Prompt Agent `helpdesk-prompt` を開き、［ツール］の Toolbox `helpdesk-tools` の［⋮］>［バージョンの切り替え］を選択する
 
-1. `helpdesk-prompt` を開き、［ツール］の `helpdesk-tools` の［⋮］>［バージョンの切り替え］を選択する
+![10-23](images/ch10-23-switch-menu-marked.png)
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。Toolbox のメニューを開いた状態*
 
-![10-24](images/ch10-24-switch-menu-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。Toolbox のメニューを開いた状態*
+2. 作成した Toolbox のバージョン（番号が最も大きいバージョン）を選択し、［切り替え］を選択する
 
-2. ［バージョン 3］を選択し、［切り替え］を選択して、右上の［保存］を選択する
+![10-24](images/ch10-24-switch-version-marked.png)
+*［ツールボックスのバージョンを切り替える］の画面。新しいバージョン（バージョン 3）を選択した状態*
 
-![10-25](images/ch10-25-switch-version-marked.png)
-*［ツールボックスのバージョンを切り替える］の画面。バージョン 3 を選択した状態*
+3. 右上の［保存］を選択する。Prompt Agent `helpdesk-prompt` の新しいバージョンが作成される
 
 ### (テスト) アプリ ロールを割り当てた利用者で呼び出す
 
 アプリ ロール `Request.Approve` を割り当てたユーザー（承認者）が、申請の登録と承認を実行する。
 
-1. 承認者が、`helpdesk-prompt` のチャットで、次の依頼を送信する
+1. 承認者が、Prompt Agent `helpdesk-prompt` のチャットで、次の依頼を送信する
 
 ```text
 購入申請を登録してください。買い替える PC の資産番号は PC-009、金額は 200,000 円です。
@@ -5304,10 +5409,10 @@ Microsoft Entra 管理センターの［アプリの登録］で `app-fdyagentha
 
 2. サインインの依頼が表示される。接続(Connection) の最初の利用の際に必要な、2 回目のサインインである。［同意を開きます］を選択し、承認者のアカウントでサインインする。依頼が再度表示された場合は、同じ操作を繰り返す。サインインが完了すると、申請 2 が登録される
 
-![10-26](images/ch10-26-consent-marked.png)
-*helpdesk-prompt のプレイグラウンドの画面。サインインの依頼が表示された状態*
+![10-25](images/ch10-25-consent-marked.png)
+*Prompt Agent helpdesk-prompt のプレイグラウンドの画面。サインインの依頼が表示された状態*
 
-3. 続けて、承認を依頼する。申請 2 の承認に成功する
+3. 続けて、承認を依頼する。申請の番号が異なる場合は、登録の結果に表示された番号を指定する。申請 2 の承認に成功する
 
 ```text
 申請 2 を承認してください。
@@ -5319,7 +5424,7 @@ Microsoft Entra 管理センターの［アプリの登録］で `app-fdyagentha
 
 アプリ ロールを割り当てていないユーザー（ほかの社員）が、同じ操作を実行する。ほかの社員にも、Foundry リソースの Foundry User を割り当てる。割り当ての反映には、数分を要する場合がある。
 
-1. ほかの社員が、自身のアカウントで `helpdesk-prompt` を開き、次の 2 つの依頼を順に送信する。最初の依頼で、同じ手順でサインインする
+1. ほかの社員が、自身のアカウントで Prompt Agent `helpdesk-prompt` を開き、次の 2 つの依頼を順に送信する。最初の依頼で、同じ手順でサインインする
 
 ```text
 購入申請を登録してください。買い替える PC の資産番号は PC-010、金額は 198,000 円です。
@@ -5329,8 +5434,8 @@ Microsoft Entra 管理センターの［アプリの登録］で `app-fdyagentha
 申請 3 を承認してください。
 ```
 
-![10-27](images/ch10-27-denied-marked.png)
-*ほかの社員の、helpdesk-prompt のプレイグラウンドの画面。承認が拒否された状態*
+![10-26](images/ch10-26-denied-marked.png)
+*ほかの社員の、Prompt Agent helpdesk-prompt のプレイグラウンドの画面。承認が拒否された状態*
 
 2. 承認者が、次の依頼を送信する
 
@@ -5338,8 +5443,8 @@ Microsoft Entra 管理センターの［アプリの登録］で `app-fdyagentha
 申請 3 を承認し、購入申請の一覧を、承認者を含めて表示してください。
 ```
 
-![10-28](images/ch10-28-approved-marked.png)
-*承認者の、helpdesk-prompt のプレイグラウンドの画面。承認の結果と、承認者の名前を含む一覧が表示された状態*
+![10-27](images/ch10-27-approved-marked.png)
+*承認者の、Prompt Agent helpdesk-prompt のプレイグラウンドの画面。承認の結果と、承認者の名前を含む一覧が表示された状態*
 
 確認：次の結果になる。
 
@@ -5350,3 +5455,19 @@ Microsoft Entra 管理センターの［アプリの登録］で `app-fdyagentha
 | ほかの社員 | 承認 | アプリ ロール `Request.Approve` がないため、関数のコードが拒否する |
 
 同じエージェントと同じツールでも、MCP サーバーが、利用者本人のアクセス トークンのアプリ ロールを確認するため、利用者に応じて結果が変わる。申請 1 は、利用者を識別しない構成で承認したため、承認者の名前は記録されていない。
+
+### (後処理) Toolbox の既定のバージョンを購入申請のツールの追加前に戻す
+
+Hosted Agent と Workflow は、バージョンを指定しないエンドポイント（`…/toolboxes/helpdesk-tools/mcp`）を呼び出すコードで実装しているため、Toolbox の既定のバージョンを利用する。購入申請のツールを追加する前のバージョンを既定値に設定し、Hosted Agent と Workflow が動作する状態に戻す。
+
+| Toolbox のバージョン<br>（画面の例） | 購入申請のツール | 既定値に設定した場合の動作 |
+|---|---|---|
+| v3 | `purchase-mcp-oauth`（OAuth ID パススルー） | Workflow は動作しない。ナレッジ ベースの検索にも利用者のサインインが必要になり、Workflow は、サインインの依頼に未対応である |
+| v2（現在の既定値） | `purchase-mcp`（キーベース） | Hosted Agent と Workflow の両方が動作しない。MCP サーバーがキーを受け付けないため、ナレッジ ベースの検索も利用不可になる |
+| **v1（戻す先）** | なし | Hosted Agent と Workflow の両方が動作する |
+
+1. 左のメニューの［ツール］で Toolbox `helpdesk-tools` を開き、上部のバージョンのメニューで、キーベースのツール `purchase-mcp` を追加する前のバージョン（画面の例では v1）を選択する
+2. 再度バージョンのメニューを開き、［既定値として設定］を選択する
+
+![10-28](images/ch10-28-default-version-marked.png)
+*Toolbox helpdesk-tools のバージョンのメニューを開いた画面。v1 を既定値に設定した後の状態*
