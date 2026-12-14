@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.DS_Store
+*.zip
+
+# Azurite（ストレージのエミュレーター）のデータ
+__blobstorage__/
+__queuestorage__/
+__azurite_db_*
+AzuriteConfig
+
+# Azure Functions Core Tools がデプロイの際に作成するフォルダー
+.python_packages/
+
+# 手順書の PDF（Markdown の手順書から作成するため、Git では管理しない）
+/docs/*.pdf

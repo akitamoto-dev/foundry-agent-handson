@@ -1,0 +1,13 @@
+{
+  "version": "2.0",
+  "extensions": {
+    "mcp": {
+      "serverName": "purchase-mcp",
+      "instructions": "PC の購入申請を管理する。申請の一覧の表示、登録、承認が可能である。"
+    }
+  },
+  "extensionBundle": {
+    "id": "Microsoft.Azure.Functions.ExtensionBundle",
+    "version": "[4.*, 5.0.0)"
+  }
+}
