@@ -5,7 +5,7 @@
 架空の会社の IT ヘルプデスクで、PC の買い替えに関する質問への回答と、購入申請の審査を担当する AI エージェントを、Microsoft Foundry に構築する。Foundry ポータルで作成する Prompt Agent と、Microsoft Agent Framework のコードをデプロイする Hosted Agent が、1 つの Toolbox を共有する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -165,7 +165,7 @@ foundry-agent-handson/
 **ロールは、ユーザーやグループを管理する Microsoft Entra ロールと、Azure のリソースを管理する Azure ロールに分かれる。Azure ロールは、さらに、コントロール プレーンのロールと、データ プレーンのロールに分かれる**（[MS Learn：Azure ロール、Microsoft Entra ロール、従来のサブスクリプション管理者ロール › Azure ロールと Microsoft Entra ロールの違い](https://learn.microsoft.com/ja-jp/azure/role-based-access-control/rbac-and-directory-admin-roles#differences-between-azure-roles-and-microsoft-entra-roles)）。利用者のリクエストは、操作の種類ごとに異なる API に送信される。API は、利用者に割り当てられたロールを確認し、操作を許可する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 56, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 56, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   U["<div style='text-align:left;white-space:nowrap;min-width:10px;line-height:1.55;padding:4px 8px'><b>利用者</b><br>ユーザー、アプリケーション</div>"]
   GR["<div style='text-align:left;white-space:nowrap;min-width:220px;line-height:1.55;padding:4px 8px'><b>Microsoft Graph</b><br><span style='font-size:13px;color:rgb(73,80,87)'>graph.microsoft.com</span></div>"]
@@ -255,7 +255,7 @@ Microsoft Entra ロールは、Microsoft Entra ID のユーザー、グループ
 ロールの割り当て先になる ID を、セキュリティ プリンシパルという。セキュリティ プリンシパルは、人を表すユーザー プリンシパルと、アプリケーションやサービスを表すサービス プリンシパルに分かれる。
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 24, "rankSpacing": 40, "padding": 10, "wrappingWidth": 400}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"nodeSpacing": 24, "rankSpacing": 40, "padding": 10, "wrappingWidth": 400, "minNodeWidth": 0}}}%%
 flowchart TB
   P["<div style='text-align:left'><b>セキュリティ プリンシパル</b><br>Microsoft Entra ID で認証と認可を受ける ID</div>"]
   U["<div style='text-align:left'><b>ユーザー プリンシパル</b><br>・人が使用<br>・<b>資格情報：パスワード、多要素認証など</b></div>"]
@@ -291,7 +291,7 @@ flowchart TB
 操作に必要なツール、リソース プロバイダー、ロールの割り当てを確認し、リソース グループの作成、リポジトリのクローン、Python の仮想環境の作成を実施する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:4px solid rgb(224,49,49);padding:4px 9px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:4px solid rgb(224,49,49);padding:4px 9px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -435,7 +435,7 @@ source ~/.bashrc
 **操作するユーザーには、コントロール プレーンのロールが割り当て済みであることを前提とする。このロールは、リソースの作成と、ロールの割り当てに利用する**。以降の章で割り当てる Azure ロールは、データ プレーンのロールのみである。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph RG["<div style='width:532px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>サブスクリプション、またはリソース グループ</b></div>"]
     R1["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>次のいずれかのロール</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:330px;'><b>所有者</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:330px;'><b>共同作成者</b> と <b>ユーザー アクセス管理者</b></div></div>"]
@@ -564,7 +564,7 @@ python -c "import agent_framework, azure.ai.projects; print('OK')"
 エージェントの作成に必要な、Foundry リソース、プロジェクト、モデルのデプロイを作成する。章の最後に、モデルの応答を確認する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -677,7 +677,7 @@ flowchart LR
 同じ階層を、エージェントの開発で利用する要素で示す。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 80, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 80, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph FR["<div style='width:638px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b style='color:rgb(0,120,212)'>Foundry リソース</b></div>"]
     PA["<div style='text-align:left;white-space:nowrap;padding:2px 6px 6px 6px;line-height:1.5'><b style='color:rgb(0,120,212)'>プロジェクト A</b><div style='background:rgb(234,243,252);padding:5px 14px;margin-top:6px;min-width:180px'>エージェント</div><div style='background:rgb(234,243,252);padding:5px 14px;margin-top:6px;min-width:180px'>Toolbox</div><div style='background:rgb(234,243,252);padding:5px 14px;margin-top:6px;min-width:180px'>ファイル、評価</div></div>"]
@@ -720,7 +720,7 @@ Foundry リソースを共有するプロジェクトは、障害、クォータ
 **Foundry の操作も、コントロール プレーンとデータ プレーンに分かれ、必要なロールが異なる。Foundry リソースを管理する管理者には、コントロール プレーンのロールを、エージェントを開発する開発者には、データ プレーンのロールを割り当てる**。モデルのデプロイとプロジェクトの作成は、コントロール プレーンの操作である。エージェントの作成と実行は、データ プレーンの操作である。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 36, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 36, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   UA["<div style='text-align:left;white-space:nowrap;min-width:150px;line-height:1.55;padding:4px 8px'><b>管理者</b><br>IT 部門など</div>"]
   UD["<div style='text-align:left;white-space:nowrap;min-width:150px;line-height:1.55;padding:4px 8px'><b>開発者</b><br>エージェントを開発</div>"]
@@ -813,7 +813,7 @@ flowchart LR
 **1 つの Foundry リソースに、プロジェクトと 3 つのモデルのデプロイを作成し、同じチームの開発者で共有する。トレースは、プロジェクトに関連付けた Application Insights で収集し、Log Analytics ワークスペースに保存する**。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 16, "rankSpacing": 80, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 16, "rankSpacing": 80, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   AI["<div style='text-align:left;white-space:nowrap;min-width:250px;line-height:1.55;padding:4px 8px'><b>Application Insights</b><br><span style='font-size:13px;color:rgb(73,80,87)'>foundry-fdyagenthandson-appinsights</span></div>"]
   LA["<div style='text-align:left;white-space:nowrap;min-width:230px;line-height:1.55;padding:4px 8px'><b>Log Analytics ワークスペース</b><br><span style='font-size:13px;color:rgb(73,80,87)'>foundry-fdyagenthandson-logs</span></div>"]
@@ -855,7 +855,7 @@ flowchart LR
 ### ロールの割り当て
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph FR["<div style='width:480px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>Foundry リソース</b>　<span style='font-size:13px;color:rgb(73,80,87)'>foundry-fdyagenthandson</span></div>"]
     R1["<div style='text-align:left;white-space:nowrap;min-width:300px;line-height:1.55;padding:4px 8px'><b>Foundry User</b><br>エージェントの作成と実行</div>"]
@@ -995,7 +995,7 @@ AI エージェントとは何ですか。1 文で説明してください。
 モデルに指示プロンプトを設定し、IT ヘルプデスクのエージェントを作成する。この時点ではツールを保持しないため、社内の規則に関する質問には回答しないことを確認する。作成したエージェントを、Python SDK からも呼び出す。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -1108,7 +1108,7 @@ flowchart LR
 **Foundry のエージェントには、Foundry ポータルの画面で設定して作成する Prompt Agent と、コードで実装する Hosted Agent がある**。どちらも、モデル、指示プロンプト、ツールで構成する。Hosted Agent は、これに加えて、独自の処理をコードで実装可能である。どちらも Foundry が実行を管理し、同じ形式（Responses API）で呼び出す（[MS Learn：Microsoft Foundry のエージェント › エージェントの種類を比較する](https://learn.microsoft.com/ja-jp/azure/foundry/agents/overview#compare-agent-types)）。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 60, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 60, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   D1["<div style='text-align:left;white-space:nowrap;min-width:230px;line-height:1.55;padding:4px 8px'><b>Foundry ポータルの画面で設定</b><br>コードは不要</div>"]
   D2["<div style='text-align:left;white-space:nowrap;min-width:230px;line-height:1.55;padding:4px 8px'><b>コードで実装してデプロイ</b><br>Microsoft Agent Framework など</div>"]
@@ -1330,7 +1330,7 @@ TPM（Trusted Platform Module）は、暗号鍵などを安全に保管し、PC 
 `helpdesk-prompt` に、Code Interpreter と Microsoft Learn MCP Server を追加する。PC の台帳（CSV）の集計と、MS Learn（Microsoft の製品の技術文書のサイト）の検索を実行する。この時点では、ツールをエージェントに直接追加する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -1436,7 +1436,7 @@ flowchart LR
 **ツールは、モデルに、外部の情報の取得と、処理の実行の手段を追加する。ツールを呼び出すかどうかと、ツールに渡す引数は、モデルが判断する**。モデルは、指示プロンプト、質問、ツールの名前と説明をもとに、利用するツールを選択する。ツールの実行の結果はモデルに返却され、モデルは結果をもとに回答を作成する。1 つの質問に対して、複数のツールを、複数回呼び出す場合がある。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 60, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 60, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph U["<div style='width:160px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>利用者</b></div>"]
     U1["<div style='text-align:center;white-space:nowrap;min-width:70px;line-height:1.55;padding:4px 8px'>質問</div>"]
@@ -1501,7 +1501,7 @@ MCP サーバーのツールには、呼び出しの前に、利用者の承認�
 **`helpdesk-prompt` に、組み込みツールの Code Interpreter と、公開の MCP サーバーである Microsoft Learn MCP Server を追加する**。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 84, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 84, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph PJ["<div style='width:762px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>プロジェクト</b>　<span style='font-size:13px;color:rgb(73,80,87)'>proj-fdyagenthandson</span></div>"]
     PA["<div style='text-align:left;white-space:nowrap;min-width:170px;line-height:1.55;padding:4px 8px'><b>Prompt Agent</b><br><span style='font-size:13px;color:rgb(73,80,87)'>helpdesk-prompt</span></div>"]
@@ -1626,7 +1626,7 @@ Windows 11 の最小要件のうち、メモリ、ストレージ、TPM の条�
 PC の台帳の集計の実行の記録（トレース）を開き、回答が表示されるまでの処理を確認する。以降の章でも、動作の確認にトレースを利用する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -1737,7 +1737,7 @@ flowchart LR
 **Foundry は、プロジェクトに関連付けた Application Insights に、トレースを送信する。Application Insights は、受信したデータを、関連付けた Log Analytics ワークスペースに保存する**。Foundry ポータルの［トレース］の画面は、Application Insights を通して、Log Analytics ワークスペースに保存されたデータを照会する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   TR["<div style='text-align:left;white-space:nowrap;padding:4px 6px 6px 6px;line-height:1.5'><b>トレース</b>：1 回のリクエストに対する、処理の記録<div style='margin-top:8px;border:1px solid rgb(73,80,87);background:rgb(255,255,255);padding:8px 12px'><div style='display:flex;align-items:center;height:26px'><div style='width:210px;padding-left:0px;box-sizing:border-box'><b>エージェントの呼び出し</b></div><div style='width:330px'><div style='margin-left:0px;width:330px;height:12px;background:rgb(134,142,150)'></div></div></div><div style='display:flex;align-items:center;height:26px'><div style='width:210px;padding-left:16px;box-sizing:border-box'>モデルの呼び出し</div><div style='width:330px'><div style='margin-left:0px;width:40px;height:12px;background:rgb(77,171,247)'></div></div></div><div style='display:flex;align-items:center;height:26px'><div style='width:210px;padding-left:16px;box-sizing:border-box'>ツールの実行</div><div style='width:330px'><div style='margin-left:44px;width:90px;height:12px;background:rgb(255,169,77)'></div></div></div><div style='display:flex;align-items:center;height:26px'><div style='width:210px;padding-left:16px;box-sizing:border-box'>モデルの呼び出し</div><div style='width:330px'><div style='margin-left:138px;width:40px;height:12px;background:rgb(77,171,247)'></div></div></div><div style='display:flex;align-items:center;height:26px'><div style='width:210px;padding-left:16px;box-sizing:border-box'>ツールの実行</div><div style='width:330px'><div style='margin-left:182px;width:80px;height:12px;background:rgb(255,169,77)'></div></div></div><div style='display:flex;align-items:center;height:26px'><div style='width:210px;padding-left:16px;box-sizing:border-box'>モデルの呼び出し</div><div style='width:330px'><div style='margin-left:266px;width:64px;height:12px;background:rgb(77,171,247)'></div></div></div></div><div style='margin-top:8px'><b>スパン</b>：1 つの処理の記録（開始と終了の時刻、入力、出力、トークン数）</div></div>"]
   PT["<div style='text-align:left;white-space:nowrap;min-width:170px;line-height:1.55;padding:4px 8px'><b>Foundry ポータル</b><br>［トレース］の画面</div>"]
@@ -1808,7 +1808,7 @@ flowchart LR
 架空の会社の PC 購入ガイドライン（PDF）と MS Learn を Foundry IQ に登録し、`helpdesk-prompt` から検索する。社内の情報がないため回答が不可であった質問に、出典つきで回答することを確認する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -1917,7 +1917,7 @@ flowchart LR
 **Microsoft IQ は、エージェントに、組織の文脈を提供する 4 つの IQ（Work IQ、Fabric IQ、Foundry IQ、Web IQ）の総称である。Foundry IQ は、ポリシーや手順などの、組織の文書の知識を担当する**（[MS Learn：Microsoft IQ のドキュメント](https://learn.microsoft.com/ja-jp/microsoft-iq/)）。
 
 ```mermaid
-%%{init: {"flowchart": {"rankSpacing": 40, "padding": 8, "wrappingWidth": 240}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"rankSpacing": 40, "padding": 8, "wrappingWidth": 240, "minNodeWidth": 0}}}%%
 flowchart LR
   A["<div style='text-align:left'><b>Copilot・エージェント</b><br>原因の説明、<br>次の行動の推奨と実行</div>"]
   subgraph MIQ["Microsoft IQ"]
@@ -1953,7 +1953,7 @@ flowchart LR
 **Foundry IQ では、エージェントは、ナレッジ ベースに質問を送信する。1 つのナレッジ ベースには、複数のナレッジ ソースを登録可能である。ナレッジ ベースは、登録されたナレッジ ソースを横断して検索する**。Azure のリソースとしては、Azure AI Search に該当する（[MS Learn：Foundry IQ とは › コンポーネント](https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/what-is-foundry-iq#components)）。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 90, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 90, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   A["<div style='text-align:center;white-space:nowrap;min-width:110px;line-height:1.55;padding:4px 8px'><b>エージェント</b></div>"]
   subgraph IQ["<div style='width:624px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>Foundry IQ</b></div>"]
@@ -2011,7 +2011,7 @@ flowchart LR
 **接続(Connection) は、呼び出し先のエンドポイントと、認証の種類を保持する設定である。認証の種類によって、トークンを取得するセキュリティ プリンシパルが決まる**。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 1, "nodeSpacing": 2, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 1, "nodeSpacing": 2, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   T["<div style='text-align:center;white-space:nowrap;min-width:160px;line-height:1.55;padding:15px 30px'><b>エージェントのツール</b></div>"]
   subgraph CG[" "]
@@ -2049,7 +2049,7 @@ flowchart LR
 **社内の規則と MS Learn を、種類の異なるナレッジ ソースとして登録し、1 つのナレッジ ベースで横断して検索する**。PC の購入に関する質問への回答には、社内の規則（上限額、承認）と、製品の情報（Windows 11 の要件）の両方が必要である。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph PJ["<div style='width:270px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>プロジェクト</b>　<span style='font-size:13px;color:rgb(73,80,87)'>proj-fdyagenthandson</span></div>"]
     PA["<div style='text-align:left;white-space:nowrap;min-width:170px;line-height:1.55;padding:4px 8px'><b>Prompt Agent</b><br><span style='font-size:13px;color:rgb(73,80,87)'>helpdesk-prompt</span></div>"]
@@ -2092,7 +2092,7 @@ flowchart LR
 ### ロールの割り当て
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph WIQ[" "]
   subgraph IQ["<div style='width:480px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>Foundry IQ（Azure AI Search）</b>　<span style='font-size:13px;color:rgb(73,80,87)'>srch-fdyagenthandson</span></div>"]
@@ -2318,7 +2318,7 @@ Foundry IQ が、Foundry リソースのモデルを呼び出すための ID を
 Code Interpreter とナレッジ ベースを、1 つの Toolbox にまとめる。`helpdesk-prompt` のツールを Toolbox のみに変更し、同じ質問に回答することを確認する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -2421,7 +2421,7 @@ flowchart LR
 **Toolbox は、複数のツールを、1 つの MCP のエンドポイントにまとめて公開する機能である**。エージェントは、ツールごとの URL や認証を個別に設定せず、Toolbox のみを呼び出す（[MS Learn：Foundry の Toolbox とは何ですか？ › Toolbox を使用する理由](https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/toolbox-overview#why-use-a-toolbox)）。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 80, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 80, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   C["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>ツールの利用者</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:210px;'>Prompt Agent</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:210px;'>Hosted Agent</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:210px;'>そのほかの MCP クライアント</div></div>"]
   TB["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>Toolbox</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:270px;'><b>エンドポイント</b>：MCP の URL が 1 つ</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:270px;'><b>設定</b>：ツールごとの認証と承認</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:270px;'><b>バージョン</b>：ツールの構成の履歴</div></div>"]
@@ -2448,7 +2448,7 @@ flowchart LR
 **ツールの構成を変更すると、新しいバージョンが作成される。呼び出されるバージョンは、エンドポイントの種類で決まる**。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph CL["<div style='width:394px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>クライアント</b>（エージェント など）</div>"]
     E2["<div style='text-align:left;white-space:nowrap;min-width:300px;line-height:1.55;padding:4px 8px'><b>エンドポイント：バージョンの指定なし</b><br>…/toolboxes/名前/mcp</div>"]
@@ -2488,7 +2488,7 @@ flowchart LR
 **`helpdesk-prompt` に個別に追加したツールとナレッジ ベースを、Toolbox `helpdesk-tools` に移し、エージェントのツールを Toolbox のみに変更する**。この Toolbox は、コードで実装するエージェントからも利用する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   L1["<div style='text-align:left;white-space:nowrap;min-width:90px'><b>変更前</b></div>"]
   L2["<div style='text-align:left;white-space:nowrap;min-width:90px'><b>変更後</b></div>"]
@@ -2631,7 +2631,7 @@ pc-inventory.csv を集計し、2026 年 12 月 1 日の時点で、購入から
 Microsoft Agent Framework のコードで、IT ヘルプデスクのエージェント `helpdesk-hosted` を実装する。localhost で動作を確認した後、Foundry に Hosted Agent としてデプロイする。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:4px solid rgb(224,49,49);padding:4px 9px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -2779,7 +2779,7 @@ ResponsesHostServer(agent).run()
 コードの各部分と、呼び出し元、モデル、Toolbox の関係は、次のとおりである。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   C["<div style='text-align:center;white-space:nowrap;min-width:100px;line-height:1.55;padding:4px 8px'><b>呼び出し元</b></div>"]
   subgraph CD["<div style='width:860px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>エージェントのコード</b></div>"]
@@ -2836,7 +2836,7 @@ flowchart LR
 **チャット クライアントは、エージェントからモデルを呼び出すクラスである。Foundry のモデルの呼び出しには、`FoundryChatClient` または `OpenAIChatClient` を利用する。2 つのクラスは、想定するエンドポイントが異なる**（[MS Learn：Microsoft Foundry モデル提供元 › 適切な Python クライアントを選択する](https://learn.microsoft.com/ja-jp/agent-framework/integrations/by-component/model-providers/microsoft-foundry?pivots=programming-language-python#choose-the-right-python-client)）。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 76, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 76, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph CD["<div style='width:276px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>エージェントのコード</b></div>"]
     FC["<div style='text-align:center;white-space:nowrap;min-width:170px;line-height:1.55;padding:4px 8px'><b>FoundryChatClient</b></div>"]
@@ -2897,7 +2897,7 @@ flowchart LR
 2 つのクラスは、Responses API でモデルを呼び出す共通の実装 `RawOpenAIChatClient` を継承している。`FoundryChatClient` は、共通の実装に、プロジェクト エンドポイント向けの設定と、Foundry 固有のツールを指定するメソッドを追加したクラスである。次の図は、主な設定とメソッドを示す。
 
 ```mermaid
-%%{init: {"theme": "default", "look": "classic", "class": {"nodeSpacing": 70, "rankSpacing": 60}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "class": {"nodeSpacing": 70, "rankSpacing": 60}}}%%
 classDiagram
   direction BT
   class RawOpenAIChatClient["RawOpenAIChatClient（共通の実装）"] {
@@ -2931,7 +2931,7 @@ classDiagram
 **Hosted Agent は、コードで実装したエージェントを、Foundry が管理する実行環境で動作させる機能である**（[MS Learn：ホスト型エージェントとは › しくみ](https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents#how-it-works)）。Microsoft Agent Framework のほか、LangChain、LangGraph、OpenAI Agents SDK、Claude Agent SDK などのフレームワークや、独自のコードに対応する（[MS Learn：Microsoft Foundry のエージェント › ホスト型エージェント](https://learn.microsoft.com/ja-jp/azure/foundry/agents/overview#hosted-agents)）。対応する言語は、Python と C# である。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 60, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 60, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   DEV["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>開発者が用意</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:230px;'><b>コード</b><br>Microsoft Agent Framework<br>などで実装したエージェント</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:230px;'><b>構成</b><br>CPU、メモリ、環境変数 など</div></div>"]
   U["<div style='text-align:center;white-space:nowrap;min-width:230px;line-height:1.55;padding:4px 8px'><b>利用者、アプリケーション</b></div>"]
@@ -3004,7 +3004,7 @@ flowchart LR
 実行環境は、起動している間が、課金の対象である。リクエストの処理中に加えて、次のリクエストの待機中を含む。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 44, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 44, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph RUN["<div style='width:522px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>起動中</b>　<b style='color:rgb(201,42,42)'>課金の対象</b></div>"]
     A["<div style='text-align:left;white-space:nowrap;min-width:170px;line-height:1.55;padding:4px 8px'><b>処理中</b><br>リクエストを処理</div>"]
@@ -3046,7 +3046,7 @@ flowchart LR
 **Hosted Agent のデプロイでは、コードの形式と、デプロイの手段を選択する**（[MS Learn：ソース コードからホストされたエージェントをデプロイする › デプロイのライフサイクル](https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/deploy-hosted-agent-code#deployment-lifecycle)）。どの組み合わせでも、デプロイのたびに、コードと構成を保存した新しいバージョンが作成される。バージョンの状態が `active` に変化すると、エンドポイントで呼び出し可能になる。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   SRC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>コードの形式</b>　いずれかを選択</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:250px;'><b>ソース コード（ZIP）</b><br>パッケージは、Foundry が導入</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:250px;'><b>コンテナー イメージ</b><br>Azure Container Registry に登録</div></div>"]
   subgraph MS["<div style='width:344px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>デプロイの手段</b>　いずれかを選択</div>"]
@@ -3152,7 +3152,7 @@ print(version.version, version.status)
 **`helpdesk-prompt` と同じ指示プロンプトと Toolbox に、自作の関数を 1 つ追加したエージェントを、Microsoft Agent Framework のコードで実装し、Hosted Agent としてデプロイする**。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   U["<div style='text-align:center;white-space:nowrap;min-width:180px;line-height:1.55;padding:4px 8px'><b>利用者、アプリケーション</b></div>"]
   subgraph PJ["<div style='width:728px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>プロジェクト</b>　<span style='font-size:13px;color:rgb(73,80,87)'>proj-fdyagenthandson</span></div>"]
@@ -3215,7 +3215,7 @@ src/07-hosted-agent/
 ```
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph PC["<div style='width:420px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>端末</b>　<span style='font-size:13px;color:rgb(73,80,87)'>src/07-hosted-agent</span></div>"]
     AGF["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>agent フォルダー</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(224,180,0);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:300px;'><b>main.py</b>：Hosted Agent のコード</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(224,180,0);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:300px;'><b>requirements.txt</b>：利用するパッケージ</div></div>"]
@@ -3482,7 +3482,7 @@ python src/07-hosted-agent/invoke.py helpdesk-hosted "営業部の PC のうち�
 PC の購入申請の審査を、Microsoft Agent Framework の Workflow で実装する。審査の手順と順序をコードで定義し、Hosted Agent `purchase-workflow` としてデプロイする。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:4px solid rgb(224,49,49);padding:4px 9px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -3588,7 +3588,7 @@ flowchart LR
 **Workflow は、処理の手順、順序、条件分岐、繰り返しをコードで事前に定義し、定義した経路に沿って実行する、決定論的な処理の仕組みである**。エージェントでは、登録したツールの中から、利用するツールと順序を、モデルが実行のたびに判断する（[MS Learn：Workflows › インテリジェンスのスペクトル](https://learn.microsoft.com/ja-jp/agent-framework/journey/workflows#the-intelligence-spectrum)）。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 1, "nodeSpacing": 22, "rankSpacing": 36, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 1, "nodeSpacing": 22, "rankSpacing": 36, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph W["<div style='width:1614px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>Workflow</b>：手順、順序、条件分岐、繰り返しを、コードで事前に定義</div>"]
     direction LR
@@ -3655,7 +3655,7 @@ flowchart LR
 次の図とコードは、2 つの Executor を順に実行する、最小の構成の例である。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 56, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 56, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   I["<div style='text-align:center;white-space:nowrap;min-width:70px;line-height:1.55;padding:4px 8px'><b>入力</b><br>hello</div>"]
   subgraph W["<div style='width:648px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>Workflow</b></div>"]
@@ -3722,7 +3722,7 @@ asyncio.run(main())
 **申請の文章を受け取り、4 つの手順で審査する。規則が明確な手順はコードで、文章の理解が必要な手順はエージェントで処理する**。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 44, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 44, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   RQ["<div style='text-align:center;white-space:nowrap;min-width:70px;line-height:1.55;padding:4px 8px'><b>購入申請</b></div>"]
   N1["<div style='text-align:left;white-space:nowrap;min-width:170px;line-height:1.55;padding:4px 8px'><b>1　購入日の検査</b><br><span style='font-size:13px;color:rgb(73,80,87)'>check_date</span><br>コードで、経過年数を判定</div>"]
@@ -3957,7 +3957,7 @@ python src/08-workflow/invoke.py purchase-workflow "現在の PC の購入日：
 PC の購入申請を管理する MCP サーバーを、Azure Functions に作成する。localhost で動作を確認した後、Azure にデプロイし、Toolbox に追加して、エージェントから利用する。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -4072,7 +4072,7 @@ flowchart LR
 MCP サーバーは、ツールの定義（名前、説明、引数の形式）と、ツールの処理を提供するサーバーである。**エージェントは、接続時に MCP サーバーからツールの定義を読み込み、モデルが選択したツールを、MCP サーバーで実行する**。
 
 ```mermaid
-%%{init: {"sequence": {"mirrorActors": false, "actorFontSize": 16, "actorFontWeight": 700, "noteAlign": "left", "width": 250, "height": 46, "actorMargin": 200, "messageMargin": 27, "noteMargin": 8, "boxMargin": 10, "actorFontFamily": "trebuchet ms, verdana, arial, sans-serif", "messageFontFamily": "trebuchet ms, verdana, arial, sans-serif", "noteFontFamily": "trebuchet ms, verdana, arial, sans-serif"}, "themeVariables": {"actorLineColor": "#868e96", "noteBkgColor": "#f1f3f5", "noteBorderColor": "#ced4da", "signalColor": "#343a40", "signalTextColor": "#212529"}, "themeCSS": "rect.actor[name=S]{fill:#fff9db !important;stroke:#e0b400 !important;stroke-width:1px !important} rect.actor[name=C]{fill:#f8f9fa !important;stroke:#868e96 !important;stroke-width:1px !important} rect.actor[name=M]{fill:#e7f5ff !important;stroke:#1971c2 !important;stroke-width:1px !important} .noteText{font-weight:700 !important}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "sequence": {"mirrorActors": false, "actorFontSize": 16, "actorFontWeight": 700, "noteAlign": "left", "width": 250, "height": 46, "actorMargin": 200, "messageMargin": 27, "noteMargin": 8, "boxMargin": 10, "actorFontFamily": "trebuchet ms, verdana, arial, sans-serif", "messageFontFamily": "trebuchet ms, verdana, arial, sans-serif", "noteFontFamily": "trebuchet ms, verdana, arial, sans-serif"}, "themeVariables": {"actorLineColor": "#868e96", "noteBkgColor": "#f1f3f5", "noteBorderColor": "#ced4da", "signalColor": "#343a40", "signalTextColor": "#212529"}, "themeCSS": "rect.actor[name=S]{fill:#fff9db !important;stroke:#e0b400 !important;stroke-width:1px !important} rect.actor[name=C]{fill:#f8f9fa !important;stroke:#868e96 !important;stroke-width:1px !important} rect.actor[name=M]{fill:#e7f5ff !important;stroke:#1971c2 !important;stroke-width:1px !important} .noteText{font-weight:700 !important}"}}%%
 sequenceDiagram
   participant M as モデル
   participant C as エージェント（MCP クライアント）
@@ -4113,7 +4113,7 @@ sequenceDiagram
 **Azure Functions には、関数を MCP サーバーのツールとして公開する、MCP 拡張機能がある**（[MS Learn：Azure Functions のモデル コンテキスト プロトコル バインドの概要](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-mcp)）。エージェントとの通信は MCP 拡張機能が処理するため、実装の対象は、ツールの処理のみである。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   C["<div style='text-align:left;white-space:nowrap;min-width:150px;line-height:1.55;padding:4px 8px'><b>エージェント</b><br>MCP クライアント</div>"]
   subgraph F["<div style='width:721px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>Azure Functions</b>　MCP サーバー</div>"]
@@ -4195,7 +4195,7 @@ Azure Functions Core Tools を利用すると、Azure にデプロイするコ�
 **購入申請の一覧の表示、登録、承認の 3 つのツールを、Azure Functions の MCP サーバーとして実装し、Toolbox `helpdesk-tools` に追加する。Toolbox から MCP サーバーへの接続(Connection) では、キーベースの認証を利用する**。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 26, "rankSpacing": 70, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph PJ["<div style='width:524px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>プロジェクト</b>　<span style='font-size:13px;color:rgb(73,80,87)'>proj-fdyagenthandson</span></div>"]
     AG["<div style='text-align:left;white-space:nowrap;min-width:150px;line-height:1.55;padding:4px 8px'><b>エージェント</b><br><span style='font-size:13px;color:rgb(73,80,87)'>helpdesk-prompt</span></div>"]
@@ -4245,7 +4245,7 @@ flowchart LR
 ### ロールの割り当て
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph WAI[" "]
   subgraph AI["<div style='width:500px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>Application Insights</b>　<span style='font-size:13px;color:rgb(73,80,87)'>foundry-fdyagenthandson-appinsights</span></div>"]
@@ -4642,7 +4642,7 @@ python src/07-hosted-agent/invoke.py helpdesk-hosted "購入申請の一覧を�
 > この章の操作（アプリ登録の作成と設定、アプリ ロールの割り当て）は、Microsoft Entra ロールの「アプリケーション管理者」、または「クラウド アプリケーション管理者」を割り当てたユーザーで実施する（[MS Learn：アプリケーションへのユーザーとグループの割り当てを管理する › 前提条件](https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/assign-user-or-group-access-portal#prerequisites)）。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 8, "nodeSpacing": 26, "rankSpacing": 40, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}, "themeCSS": "g.edgeLabel g.label[data-id=L_AG_TB_0] foreignObject{transform:translateX(22px)} g.node foreignObject{overflow:visible}"}}%%
 flowchart LR
   PC["<div style='text-align:left;white-space:nowrap;padding:4px 6px 8px 6px'><div style='text-align:left;padding:0 2px 2px 2px'><b>端末</b></div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>ブラウザー</b><br>Foundry ポータル<br>Azure ポータル</div><div style='text-align:left;white-space:nowrap;background:rgb(255,255,255);border:1px solid rgb(73,80,87);padding:7px 12px;margin:8px 0 0 0;line-height:1.5;min-width:150px;'><b>VS Code</b><br>Python SDK</div></div>"]
   subgraph RG["<div style='width:1327px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>リソース グループ</b></div>"]
@@ -4753,7 +4753,7 @@ flowchart LR
 **接続(Connection) の認証は、すべての利用者が同じ ID で MCP サーバーの認証を受ける共有認証と、利用者ごとに本人の ID で認証を受ける個別認証に分かれる。ツールの利用を利用者ごとに制御する場合は、個別認証が必須である**（[MS Learn：モデル コンテキスト プロトコル (MCP) ツールの認証を設定する › 認証方法を選択する](https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/mcp-authentication#choose-an-authentication-method)）。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 34, "rankSpacing": 64, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   L1["<div style='text-align:left;white-space:nowrap;min-width:290px;line-height:1.55'><b>共有認証</b><br>・キーベース<br>・Microsoft Entra（マネージド ID など）</div>"]
   L2["<div style='text-align:left;white-space:nowrap;min-width:290px;line-height:1.55'><b>個別認証</b><br>・ユーザー委任<br>・OAuth ID パススルー</div>"]
@@ -4796,7 +4796,7 @@ flowchart LR
 **<ユーザー委任（On-Behalf-Of フロー）>**
 
 ```mermaid
-%%{init: {"block": {"padding": 0}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "block": {"padding": 0}}}%%
 block-beta
     columns 15
     space:6 EN["<div style='width:270px;padding:10px 0;white-space:nowrap;text-align:center;line-height:1.5'><b>Microsoft Entra ID</b></div>"]:3 space:6
@@ -4817,7 +4817,7 @@ block-beta
 **<OAuth ID パススルー>**
 
 ```mermaid
-%%{init: {"block": {"padding": 0}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "block": {"padding": 0}}}%%
 block-beta
     columns 15
     space:6 EN["<div style='width:270px;padding:10px 0;white-space:nowrap;text-align:center;line-height:1.5'><b>Microsoft Entra ID</b></div>"]:3 space:6
@@ -4839,7 +4839,7 @@ block-beta
 **ロールは、操作する対象ごとに種類が異なり、認可では、対象に対応するロールが確認される。独自に開発したアプリケーションの操作は、アプリ ロールで許可する**（[MS Learn：アプリケーションにアプリ ロールを追加してトークンで受け取る](https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-add-app-roles-in-apps)）。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 56, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 30, "rankSpacing": 56, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "basis", "minNodeWidth": 0}}}%%
 flowchart LR
   U["<div style='text-align:left;white-space:nowrap;min-width:170px;line-height:1.55;padding:4px 8px'><b>利用者</b><br>クライアントから、<br>アクセス トークンを送信</div>"]
   subgraph W3[" "]
@@ -4967,7 +4967,7 @@ def list_my_items(context: MCPToolContext) -> str:
 **接続(Connection) の認証を、共有認証のキーベースから、個別認証の OAuth ID パススルーに変更し、`approve_request` を、アプリ ロール `Request.Approve`（表示名：承認者）を割り当てた利用者（課長、部長）のみに許可する**。PC 購入ガイドラインでは、200,000 円以下の購入は課長、200,000 円を超える購入は部長が承認する。
 
 ```mermaid
-%%{init: {"block": {"padding": 0}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "block": {"padding": 0}}}%%
 block-beta
     columns 20
     space:6 EN["<div style='width:640px;padding:10px 0;white-space:nowrap;text-align:center;line-height:1.5'><b>Microsoft Entra ID</b><br>アプリ登録（クライアント）：<span style='font-size:13px;color:rgb(73,80,87)'>app-fdyagenthandson-foundry</span><br>アプリ登録（リソース）：<span style='font-size:13px;color:rgb(73,80,87)'>app-fdyagenthandson-mcp</span>、アプリ ロール <span style='font-size:13px;color:rgb(73,80,87)'>Request.Approve</span></div>"]:8 space:6
@@ -5014,7 +5014,7 @@ block-beta
 **リソースのアプリ登録に定義したアプリ ロール `Request.Approve`（表示名：承認者）を、承認を担当する社員のユーザー プリンシパルに割り当てる**。割り当ては、アプリ登録をもとにテナントに作成される、エンタープライズ アプリケーション（サービス プリンシパル）で実施する。割り当てた社員のアクセス トークンの `roles` に、`Request.Approve` が記載される。
 
 ```mermaid
-%%{init: {"flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear"}}}%%
+%%{init: {"layout": "dagre", "look": "classic", "theme": "default", "flowchart": {"padding": 12, "nodeSpacing": 40, "rankSpacing": 150, "wrappingWidth": 700, "subGraphTitleMargin": {"top": 10, "bottom": 12}, "curve": "linear", "minNodeWidth": 0}}}%%
 flowchart LR
   subgraph AP["<div style='width:560px;text-align:left;white-space:nowrap;padding-left:12px;font-size:15px;line-height:18px;position:relative;top:2px'><b>MCP サーバー</b>（エンタープライズ アプリケーション）　<span style='font-size:13px;color:rgb(73,80,87)'>app-fdyagenthandson-mcp</span></div>"]
     R1["<div style='text-align:left;white-space:nowrap;min-width:380px;line-height:1.55;padding:4px 8px'><b>Request.Approve</b>　アプリ ロール<br>表示名：承認者<br><span style='font-size:13px;color:rgb(73,80,87)'>approve_request の呼び出しを許可</span></div>"]
