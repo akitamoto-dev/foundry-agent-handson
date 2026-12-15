@@ -17,8 +17,12 @@ load_dotenv()
 agent_name, question = sys.argv[1], sys.argv[2]
 
 if agent_name == "local":
-    # localhost のサーバーを呼び出す（認証は不要）
-    client = OpenAI(base_url="http://localhost:8088", api_key="local")
+    # localhost のサーバーを呼び出す（認証は不要）。OS のプロキシの設定は、localhost の除外を含まない場合があるため、利用しない
+    client = OpenAI(
+        base_url="http://localhost:8088",
+        api_key="local",
+        http_client=DefaultHttpxClient(trust_env=False),
+    )
 else:
     # Foundry のエージェントのエンドポイントを呼び出す
     project = AIProjectClient(

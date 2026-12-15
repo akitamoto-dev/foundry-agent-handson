@@ -4423,7 +4423,12 @@ def approve_request(blob: func.InputStream, output: func.Out[str], number: int) 
 
 # Azure Functions の MCP サーバーは、既定で、キーをヘッダーに指定したリクエストのみを受け付ける
 key = os.environ.get("MCP_SERVER_KEY", "").strip()
-http = create_mcp_http_client(headers={"x-functions-key": key} if key else None)
+http = httpx2.AsyncClient(
+    headers={"x-functions-key": key} if key else None,
+    timeout=httpx2.Timeout(30, read=300),  # MCP の既定値：応答のストリームを、最大 300 秒待機する
+    # Azure の MCP サーバーには OS のプロキシの設定を利用し、localhost には利用しない
+    trust_env=endpoint != LOCALHOST,
+)
 
 # ...（省略：失敗した場合に表示する、ステータス コードの記録）
 
