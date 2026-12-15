@@ -2,8 +2,10 @@
 
 import os
 import re
+import warnings
 from datetime import date
 
+import mcp
 from agent_framework import Agent, WorkflowBuilder, WorkflowContext, executor
 from agent_framework.foundry import FoundryChatClient
 from agent_framework_foundry_hosting import (
@@ -14,6 +16,19 @@ from agent_framework_foundry_hosting import (
 )
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
+
+# Toolbox との MCP の接続で、初期化（initialize）の手順を利用する
+# 既定（auto）は新しい版の MCP（2026-07-28）を優先し、Toolbox の応答がその形式を満たさない環境では、ツールの一覧の取得に失敗する
+_mcp_client_init = mcp.Client.__init__
+
+
+def _mcp_client_init_legacy(self, *args, **kwargs):
+    kwargs.setdefault("mode", "legacy")
+    _mcp_client_init(self, *args, **kwargs)
+
+
+mcp.Client.__init__ = _mcp_client_init_legacy
+warnings.filterwarnings("ignore", category=mcp.MCPDeprecationWarning)  # 初期化の手順に伴う警告を表示しない
 
 # 端末で実行する場合は、.env の値を環境変数に読み込む
 load_dotenv()

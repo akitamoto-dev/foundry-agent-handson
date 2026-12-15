@@ -3294,14 +3294,27 @@ flowchart LR
 ```python
 # src/07-hosted-agent/agent/main.py
 import os
+import warnings
 from datetime import date
 from typing import Annotated
 
+import mcp
 from agent_framework import Agent, tool
 from agent_framework.foundry import FoundryChatClient
 from agent_framework_foundry_hosting import FoundryToolbox, ResponsesHostServer
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
+
+# Toolbox との MCP の接続で、初期化（initialize）の手順を利用する
+# 既定（auto）は新しい版の MCP（2026-07-28）を優先し、Toolbox の応答がその形式を満たさない環境では、ツールの一覧の取得に失敗する
+_mcp_client_init = mcp.Client.__init__
+
+def _mcp_client_init_legacy(self, *args, **kwargs):
+    kwargs.setdefault("mode", "legacy")
+    _mcp_client_init(self, *args, **kwargs)
+
+mcp.Client.__init__ = _mcp_client_init_legacy
+warnings.filterwarnings("ignore", category=mcp.MCPDeprecationWarning)  # 初期化の手順に伴う警告を表示しない
 
 # 端末で実行する場合は、.env の値を環境変数に読み込む（Foundry では、デプロイ時に指定した環境変数を利用する）
 load_dotenv()
@@ -3354,6 +3367,8 @@ if __name__ == "__main__":
 ```
 
 `ResponsesHostServer` には、エージェントではなく、エージェントを作成する関数 `build_agent` を指定する。リクエストごとに新しいエージェントを作成し、Toolbox を、そのリクエストの利用者の情報で呼び出すためである（[MS Learn：Foundry がホストするエージェント › エージェント インスタンスまたはファクトリを選択する](https://learn.microsoft.com/ja-jp/agent-framework/hosting/foundry-hosted-agent?pivots=programming-language-python#choose-an-agent-instance-or-factory)）。
+
+`mcp.Client` の設定により、Toolbox との MCP の接続に、初期化（initialize）の手順を利用する。MCP の Python SDK は、既定では新しい版の MCP（2026-07-28）の接続を優先する。新しい版では、ツールの一覧の応答に新しい版の項目（`resultType` など）が必須となり、Toolbox の応答にこの項目が含まれない環境では、ツールの一覧の取得に失敗する。
 
 ### デプロイのコード
 
@@ -3838,7 +3853,7 @@ src/08-workflow/
 
 ```python
 # src/08-workflow/agent/main.py
-# ...（省略：import、.env の読み込み、プロジェクトのエンドポイントと認証の設定）
+# ...（省略：import、MCP の接続の設定（helpdesk-hosted と同じ）、.env の読み込み、プロジェクトのエンドポイントと認証の設定）
 
 # エージェントで処理する手順ごとの、指示プロンプト
 POLICY_INSTRUCTIONS = """...（省略：購入する PC の内容を、社内の PC 購入ガイドラインで検索し、照合する）"""
