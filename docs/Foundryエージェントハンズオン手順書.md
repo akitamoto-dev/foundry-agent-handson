@@ -1178,6 +1178,7 @@ import sys
 from azure.ai.projects import AIProjectClient
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
+from openai import DefaultHttpxClient
 
 sys.stdout.reconfigure(encoding="utf-8")  # Windows のターミナルでの文字化けを防止する
 load_dotenv()  # .env の値を、環境変数に読み込む
@@ -1190,7 +1191,11 @@ project = AIProjectClient(
 )
 
 # 2. エージェントの名前を指定し、そのエージェントを呼び出すクライアントを取得する
-client = project.get_openai_client(agent_name=agent_name)
+# http_client：OS のプロキシの設定を利用する。省略すると、プロキシを経由する社内ネットワークでは、接続がタイムアウトする
+client = project.get_openai_client(
+    agent_name=agent_name,
+    http_client=DefaultHttpxClient(),
+)
 
 # 3. 質問を送信し、回答を表示する
 response = client.responses.create(input=question)
@@ -1199,6 +1204,7 @@ print(response.output_text)
 
 - **認証**：`DefaultAzureCredential` は、API キーを利用せず、Microsoft Entra ID で認証するクラスである。端末では、Azure CLI でサインインしたユーザーの ID を利用する
 - **呼び出しの形式**：Prompt Agent と Hosted Agent は、同じ形式（Responses API）で呼び出す
+- **プロキシ**：`DefaultHttpxClient` を指定し、OS のプロキシの設定を利用する。指定しない場合は、プロキシの設定が利用されず、プロキシを経由する社内ネットワークでは、接続がタイムアウトする
 
 ## 2.3 ハンズオン
 

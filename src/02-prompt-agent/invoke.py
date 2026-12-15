@@ -9,6 +9,7 @@ import sys
 from azure.ai.projects import AIProjectClient
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
+from openai import DefaultHttpxClient
 
 sys.stdout.reconfigure(encoding="utf-8")  # Windows のターミナルでの文字化けを防止する
 load_dotenv()  # .env の値を、環境変数に読み込む
@@ -21,7 +22,11 @@ project = AIProjectClient(
 )
 
 # 2. エージェントの名前を指定し、そのエージェントを呼び出すクライアントを取得する
-client = project.get_openai_client(agent_name=agent_name)
+# http_client：OS のプロキシの設定を利用する。省略すると、プロキシを経由する社内ネットワークでは、接続がタイムアウトする
+client = project.get_openai_client(
+    agent_name=agent_name,
+    http_client=DefaultHttpxClient(),
+)
 
 # 3. 質問を送信し、回答を表示する
 response = client.responses.create(input=question)

@@ -10,7 +10,7 @@ import sys
 from azure.ai.projects import AIProjectClient
 from azure.identity import DefaultAzureCredential
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import DefaultHttpxClient, OpenAI
 
 sys.stdout.reconfigure(encoding="utf-8")  # Windows のターミナルでの文字化けを防止する
 load_dotenv()
@@ -25,7 +25,8 @@ else:
         endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"],
         credential=DefaultAzureCredential(process_timeout=60),
     )
-    client = project.get_openai_client(agent_name=agent_name)
+    # OS のプロキシの設定を利用する。省略すると、プロキシを経由する社内ネットワークでは、接続がタイムアウトする
+    client = project.get_openai_client(agent_name=agent_name, http_client=DefaultHttpxClient())
 
 response = client.responses.create(input=question)
 
